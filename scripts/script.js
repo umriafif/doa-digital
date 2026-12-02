@@ -274,16 +274,52 @@ function initPrayerClock() {
 }
 
 
-// ==================== 2. DOA FAVORIT (3 DOA TERPILIH) ====================
+// ==================== 2. DOA FAVORIT (MAKSIMAL 3 DARI LOCAL STORAGE) ====================
+
+// Ambil daftar ID doa favorit dari localStorage
+function ambilFavorit() {
+  const data = localStorage.getItem('doaFavorit');
+  if (!data) {
+    return [];
+  }
+  try {
+    return JSON.parse(data);
+  } catch (error) {
+    return [];
+  }
+}
 
 function renderFavoritePrayers() {
   const container = document.getElementById('favCardsContainer');
   if (!container || typeof doaData === 'undefined' || !doaData.length) return;
 
-  // Pilih 3 doa terfavorit: Keluar Rumah (id: 9), Sapu Jagad (id: 25), Bangun Tidur (id: 1)
-  const targetIds = [9, 25, 1];
-  const favoriteItems = targetIds.map(id => doaData.find(d => d.id === id)).filter(Boolean);
+  const daftarId = ambilFavorit();
+  const favoriteItems = [];
 
+  // Ambil maksimal 3 doa favorit sesuai ID yang tersimpan di localStorage
+  for (let i = 0; i < daftarId.length; i++) {
+    if (favoriteItems.length >= 3) break;
+
+    for (let j = 0; j < doaData.length; j++) {
+      if (doaData[j].id === daftarId[i]) {
+        favoriteItems.push(doaData[j]);
+        break;
+      }
+    }
+  }
+
+  // Jika belum ada favorit yang disimpan, tampilkan pesan kosong
+  if (favoriteItems.length === 0) {
+    container.innerHTML = `
+      <div class="fav-empty">
+        <p class="fav-empty-text">Belum ada doa favorit yang disimpan.</p>
+        <a href="daftar_doa.html" class="btn-fav-empty">Pilih Doa di Daftar Doa</a>
+      </div>
+    `;
+    return;
+  }
+
+  // Tampilkan kartu doa favorit
   container.innerHTML = favoriteItems.map(item => `
     <div class="card fav-card">
       <div class="fav-card-top">
@@ -296,7 +332,7 @@ function renderFavoritePrayers() {
       <p class="fav-latin">${item.latin}</p>
       <p class="fav-meaning">${item.meaning}</p>
       <div class="fav-card-bottom">
-        <a href="daftar_doa.html" class="fav-link-detail">Detail &rarr;</a>
+        <a href="favorit.html" class="fav-link-detail">Lihat di Favorit &rarr;</a>
       </div>
     </div>
   `).join('');
@@ -361,27 +397,11 @@ function setupAccordionEvents() {
 }
 
 
-// ==================== 4. SEARCH REDIRECT ====================
-
-function setupSearchRedirect() {
-  const searchInput = document.getElementById('searchInput');
-  if (searchInput) {
-    searchInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        window.location.href = 'daftar_doa.html';
-      }
-    });
-  }
-}
-
-
-// ==================== 5. INISIALISASI ====================
+// ==================== 4. INISIALISASI ====================
 
 document.addEventListener('DOMContentLoaded', () => {
   initPrayerClock();
   renderFavoritePrayers();
   renderAccordionList();
   setupAccordionEvents();
-  setupSearchRedirect();
 });

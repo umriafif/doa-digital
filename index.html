@@ -9,19 +9,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- font awesome icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
   
   <link rel="stylesheet" href="css/home.css">
 </head>
 <body>
-
-  <!-- navbar search -->
-  <header class="navbar">
-    <div class="container nav-container">
-      <div class="search-box">
-        <input type="text" id="searchInput" placeholder="Pencarian...">
-      </div>
-    </div>
-  </header>
 
   <main class="container">
 
@@ -62,11 +55,35 @@
       </div>
     </section>
 
-    <!-- daftar menu  -->
+    <!-- daftar menu -->
     <section class="menu-cards">
-      <a href="dzikir.html" class="menu-card">Dzikir Pilihan</a>
-      <a href="jadwal.html" class="menu-card">Jadwal Sholat</a>
-      <a href="favorit.html" class="menu-card">Doa Favorit</a>
+      <a href="dzikir.html" class="menu-card">
+        <span class="menu-icon-box">
+          <i class="fa-solid fa-hands-praying menu-icon"></i>
+        </span>
+        <span class="menu-label">Dzikir Pilihan</span>
+      </a>
+
+      <a href="jadwal.html" class="menu-card">
+        <span class="menu-icon-box">
+          <i class="fa-solid fa-clock menu-icon"></i>
+        </span>
+        <span class="menu-label">Jadwal Sholat</span>
+      </a>
+
+      <a href="favorit.html" class="menu-card">
+        <span class="menu-icon-box">
+          <i class="fa-solid fa-heart menu-icon"></i>
+        </span>
+        <span class="menu-label">Doa Favorit</span>
+      </a>
+
+      <a href="daftar_doa.html" class="menu-card">
+        <span class="menu-icon-box">
+          <i class="fa-solid fa-book-open menu-icon"></i>
+        </span>
+        <span class="menu-label">Daftar Doa</span>
+      </a>
     </section>
 
     <!-- daftar doa favorit -->

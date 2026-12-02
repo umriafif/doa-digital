@@ -102,7 +102,36 @@ main.container {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
   margin-bottom: 10px;
+}
+
+.doa-top-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.btn-star {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 22px;
+  line-height: 1;
+  color: #9ca3af;
+  padding: 4px;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.btn-star:hover {
+  transform: scale(1.2);
+  color: #d4af37;
+}
+
+.btn-star.active {
+  color: #d4af37;
 }
 
 .doa-title {

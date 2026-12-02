@@ -24,7 +24,9 @@ body {
   background-color: var(--bg-main);
   color: var(--text-primary);
   line-height: 1.6;
-  padding-bottom: 90px; /* Jarak bawah agar tidak tertutup bottom navigation */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
 /* HEADER UTAMA */
@@ -52,9 +54,14 @@ body {
 
 /* CONTAINER */
 .container {
+  width: 100%;
   max-width: 600px;
   margin: 0 auto;
   padding: 16px;
+}
+
+main.container {
+  flex: 1;
 }
 
 /* TOMBOL KEMBALI */
@@ -190,23 +197,24 @@ details[open] .dropdown-icon {
   color: var(--primary-emerald);
 }
 
-/* TOMBOL HATI FAVORIT */
-.btn-heart {
+/* TOMBOL BINTANG FAVORIT */
+.btn-star {
   background: none;
   border: none;
   cursor: pointer;
-  font-size: 1.2rem;
+  font-size: 1.35rem;
   line-height: 1;
   padding: 4px;
-  transition: transform 0.2s ease, filter 0.2s ease;
+  color: #94A3B8;
+  transition: transform 0.2s ease, color 0.2s ease;
 }
 
-.btn-heart:hover {
+.btn-star:hover {
   transform: scale(1.2);
 }
 
-.btn-heart:not(.active) .heart-icon {
-  filter: grayscale(100%) opacity(0.4);
+.btn-star.active {
+  color: var(--accent-gold);
 }
 
 /* ISI KONTEN DROPDOWN */
@@ -274,6 +282,23 @@ details[open] .dropdown-icon {
   color: var(--text-muted);
 }
 
+.btn-cari-doa {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 10px 20px;
+  background-color: var(--primary-emerald);
+  color: #FFFFFF;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: opacity 0.2s ease;
+}
+
+.btn-cari-doa:hover {
+  opacity: 0.9;
+}
+
 /* BOTTOM NAVIGATION */
 .bottom-nav {
   position: fixed;
@@ -319,6 +344,10 @@ details[open] .dropdown-icon {
   padding: 16px 0;
   margin-top: 40px;
   text-align: center;
+}
+
+.footer .container {
+  padding: 0 16px;
 }
 
 .footer-copy {
