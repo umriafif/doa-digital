@@ -361,27 +361,11 @@ function setupAccordionEvents() {
 }
 
 
-// ==================== 4. SEARCH REDIRECT ====================
-
-function setupSearchRedirect() {
-  const searchInput = document.getElementById('searchInput');
-  if (searchInput) {
-    searchInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        window.location.href = 'daftar_doa.html';
-      }
-    });
-  }
-}
-
-
-// ==================== 5. INISIALISASI ====================
+// ==================== 4. INISIALISASI ====================
 
 document.addEventListener('DOMContentLoaded', () => {
   initPrayerClock();
   renderFavoritePrayers();
   renderAccordionList();
   setupAccordionEvents();
-  setupSearchRedirect();
 });
