@@ -3,61 +3,138 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Daftar Doa</title>
+  <title>Daftar Doa - Doa & Dzikir Harian</title>
   
-  <!-- Font Google: Inter untuk UI & Amiri untuk teks Arab -->
+  <!-- Font Google untuk Arab dan Teks Utama -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
   
+  <!-- File CSS Eksternal -->
   <link rel="stylesheet" href="css/daftar_doa.css">
 </head>
 <body>
 
+  <!-- HEADER UTAMA -->
+  <header class="header">
+    <h1>Daftar Doa Harian</h1>
+    <p>Kumpulan doa harian dari kitab Hisnul Muslim</p>
+  </header>
+
   <main class="container">
-    
-    <!-- Pencarian -->
-    <div class="search-wrapper">
-      <div class="search-box">
-        <input 
-          type="text" 
-          id="searchInput" 
-          class="search-input" 
-          placeholder="Pencarian..." 
-          autocomplete="off"
-        >
+    <!-- Bar Atas: Tombol Kembali & Pengatur Ukuran Huruf Arab -->
+    <div class="top-action-bar">
+      <a href="index.html" class="btn-back-link">
+        <i class="fa-solid fa-arrow-left"></i> Kembali
+      </a>
+      <div class="font-control-wrap">
+        <span class="font-control-label"><i class="fa-solid fa-text-height"></i> Arab:</span>
+        <div class="font-size-group">
+          <button type="button" class="btn-font-size" data-size="kecil" onclick="ubahUkuranArab('kecil')" title="Perkecil Teks Arab">A-</button>
+          <button type="button" class="btn-font-size" data-size="sedang" onclick="ubahUkuranArab('sedang')" title="Ukuran Standar">A</button>
+          <button type="button" class="btn-font-size" data-size="besar" onclick="ubahUkuranArab('besar')" title="Perbesar Teks Arab">A+</button>
+        </div>
       </div>
+    </div>
+
+    <!-- Pencarian Doa dengan Ikon & Tombol Hapus -->
+    <div class="search-wrapper">
+      <i class="fa-solid fa-magnifying-glass search-icon"></i>
+      <input
+        type="text"
+        id="searchInput"
+        class="search-input"
+        placeholder="Cari doa (judul, latin, atau arti)..."
+        autocomplete="off"
+      >
+      <button type="button" id="btnClearSearch" class="btn-clear-search" aria-label="Hapus pencarian" title="Hapus pencarian">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
     </div>
 
     <!-- Bagian Utama: Daftar Doa -->
     <div id="daftarDoaSection">
       <div class="section-header">
-        <div class="title-group">
-          <h3>Daftar Doa</h3>
-          <p>List seluruh doa yang tersedia.</p>
-        </div>
-        <div class="info-count" id="infoCount">Menampilkan 1-10</div>
+        <span class="section-title">Semua Doa</span>
+        <span class="badge-count" id="infoCount">Menampilkan 1-10</span>
       </div>
 
       <!-- Wadah List Card Doa -->
       <div class="doa-list" id="doaListContainer">
-        <!-- Card doa akan di-render secara dinamis oleh JavaScript -->
+        <!-- Card doa diisi otomatis oleh JavaScript -->
       </div>
 
       <!-- Pagination -->
-      <div class="pagination-wrapper" id="paginationContainer">
+      <div class="pagination-area">
+        <div class="pagination-wrapper" id="paginationContainer"></div>
+        <p class="pagination-info" id="paginationInfo"></p>
       </div>
     </div>
-
   </main>
 
-  <!-- footer -->
+  <!-- Popup Modal Baca Doa -->
+  <div class="modal-overlay" id="doaModal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalDoaTitle">
+      <div class="modal-header">
+        <div class="modal-header-text">
+          <span class="modal-source" id="modalDoaSource"></span>
+          <h3 class="modal-title" id="modalDoaTitle">Judul Doa</h3>
+        </div>
+        <button type="button" class="modal-close" id="btnCloseModal" aria-label="Tutup">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="modal-toolbar">
+        <span class="toolbar-label"><i class="fa-solid fa-text-height"></i> Ukuran Arab:</span>
+        <div class="font-size-group">
+          <button type="button" class="btn-font-size" data-size="kecil" onclick="ubahUkuranArab('kecil')">A-</button>
+          <button type="button" class="btn-font-size" data-size="sedang" onclick="ubahUkuranArab('sedang')">A</button>
+          <button type="button" class="btn-font-size" data-size="besar" onclick="ubahUkuranArab('besar')">A+</button>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-arabic-box">
+          <p class="modal-arabic" id="modalDoaArabic"></p>
+        </div>
+        <p class="modal-latin" id="modalDoaLatin"></p>
+        <div class="modal-meaning">
+          <span class="label">Arti:</span> <span id="modalDoaMeaning"></span>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-modal-action btn-modal-copy" id="btnModalCopy">
+          <i class="fa-regular fa-copy"></i> Salin Doa
+        </button>
+        <button type="button" class="btn-modal-action btn-modal-fav" id="btnModalFav">
+          <i class="fa-regular fa-star"></i> Simpan Favorit
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tombol Kembali ke Atas -->
+  <button type="button" class="btn-back-top" id="btnBackToTop" aria-label="Kembali ke atas" title="Kembali ke atas">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <!-- Wadah Notifikasi Toast -->
+  <div class="toast-notif" id="toastNotif" role="status" aria-live="polite"></div>
+
+  <!-- FOOTER -->
   <footer class="footer">
     <div class="container">
-      <p class="footer-copy">&copy; 2026.</p>
+      <p class="footer-title">Doa Digital &mdash; Kumpulan Doa, Dzikir &amp; Jadwal Sholat Harian</p>
+      <p class="footer-source">Sumber: Kitab Hisnul Muslim (Dr. Sa'id bin Ali bin Wahf Al-Qahtani, Risalah Al-Haramain) &bull; Dzikir Pagi &amp; Petang dan Setelah Shalat Fardhu (Syaikh Dr. Sa'id bin Ali bin Wahf Al-Qahtani &amp; Syaikh Abdullah bin Shalih Al-Fauzan, Ma'had Al-Furqon Al-Islami) &bull; EQuran.id</p>
+      <p class="footer-copy">&copy; 2026 Doa Digital.</p>
     </div>
   </footer>
 
+  <!-- Data doa dan script daftar doa -->
   <script src="scripts/data.js"></script>
   <script src="scripts/daftar_doa.js"></script>
 </body>

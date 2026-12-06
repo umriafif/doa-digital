@@ -6,9 +6,9 @@
 
 body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background-color: #f6f8f6;
-  color: #333333;
-  line-height: 1.5;
+  background-color: #F4F7F6;
+  color: #1E293B;
+  line-height: 1.6;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -23,6 +23,7 @@ body {
 
 main.container {
   flex: 1;
+  padding-top: 16px;
 }
 
 button {
@@ -32,42 +33,56 @@ button {
   background: none;
 }
 
-/* ================= NAVBAR ================= */
-.navbar {
-  background-color: #ffffff;
-  border-bottom: 1px solid #e0e0e0;
-  padding: 14px 0;
+/* ================= HEADER UTAMA ================= */
+.header {
+  background-color: #183e29;
+  color: #FFFFFF;
+  padding: 20px 16px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
-.nav-container-back {
-  display: flex;
-  justify-content: flex-end;
+.header h1 {
+  font-size: 1.25rem;
+  font-weight: 700;
 }
 
-.btn-back {
+.header p {
   font-size: 0.85rem;
-  font-weight: 600;
-  padding: 6px 14px;
-  border: 1px solid #d1ded7;
-  border-radius: 8px;
-  background-color: #ffffff;
+  opacity: 0.85;
+  margin-top: 4px;
+}
+
+/* ================= TOMBOL KEMBALI ================= */
+.btn-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   color: #183e29;
   text-decoration: none;
-  transition: all 0.15s ease;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 6px 12px;
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  transition: all 0.2s ease;
 }
 
-.btn-back:hover {
+.btn-back-link:hover {
   background-color: #183e29;
   border-color: #183e29;
-  color: #ffffff;
+  color: #FFFFFF;
 }
 
 /* ================= CARD ================= */
 .card {
   background-color: #ffffff;
-  border: 1px solid #e0e0e0;
-  border-radius: 8px;
+  border: 1px solid #E2E8F0;
+  border-radius: 14px;
   padding: 16px;
+  box-shadow: 0 2px 8px rgba(10, 92, 54, 0.06);
 }
 
 /* ================= CARD WILAYAH ================= */
@@ -75,15 +90,19 @@ button {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-top: 20px;
+  gap: 16px;
+  margin-top: 0;
   padding: 20px 24px;
 }
 
 .region-title {
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   font-weight: 700;
-  color: #222222;
+  color: #183e29;
   margin-bottom: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .region-desc {
@@ -98,18 +117,37 @@ button {
   flex-wrap: wrap;
 }
 
+.select-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
 .region-select {
-  padding: 8px 14px;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  padding: 9px 34px 9px 14px;
   border-radius: 8px;
-  border: 1px solid #cccccc;
+  border: 1px solid #cbd5e1;
   background-color: #ffffff;
   font-size: 0.85rem;
   font-weight: 600;
   color: #183e29;
   outline: none;
   cursor: pointer;
-  max-width: 220px;
-  transition: border-color 0.15s ease, opacity 0.2s ease;
+  max-width: 230px;
+  box-shadow: 0 2px 6px rgba(24, 62, 41, 0.04);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.region-select:hover:not(:disabled) {
+  border-color: #183e29;
+}
+
+.region-select:focus {
+  border-color: #183e29;
+  box-shadow: 0 0 0 3px rgba(24, 62, 41, 0.14);
 }
 
 .region-select:disabled {
@@ -117,17 +155,46 @@ button {
   cursor: not-allowed;
 }
 
-.region-select:focus {
-  border-color: #183e29;
+.select-arrow {
+  position: absolute;
+  right: 12px;
+  font-size: 0.74rem;
+  color: #183e29;
+  pointer-events: none;
 }
 
 /* ================= KARTU COUNTDOWN ================= */
 .countdown-card {
   background-color: #183e29;
-  border-radius: 8px;
+  border-radius: 14px;
   padding: 24px;
-  margin-top: 20px;
+  margin-top: 18px;
   color: #ffffff;
+  box-shadow: 0 4px 16px rgba(10, 92, 54, 0.12);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.countdown-card.is-loading,
+.grid-schedule.is-loading,
+.monthly-table-card.is-loading {
+  opacity: 0.55;
+}
+
+.countdown-card.is-updated,
+.grid-schedule.is-updated,
+.monthly-table-card.is-updated {
+  animation: fadeUpdate 0.45s ease;
+}
+
+@keyframes fadeUpdate {
+  0% {
+    opacity: 0.4;
+    transform: translateY(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .countdown-main {
@@ -209,27 +276,29 @@ button {
 }
 
 .schedule-section-title {
-  font-size: 1.15rem;
+  font-size: 1.05rem;
   font-weight: 700;
   margin-bottom: 16px;
-  color: #222222;
+  color: #183e29;
 }
 
 .grid-schedule {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 14px;
+  transition: opacity 0.25s ease;
 }
 
 .schedule-card {
   background-color: #ffffff;
-  border: 1px solid #e0e0e0;
-  border-radius: 8px;
+  border: 1px solid #E2E8F0;
+  border-radius: 14px;
   padding: 16px 18px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   min-height: 86px;
+  box-shadow: 0 2px 8px rgba(10, 92, 54, 0.06);
   transition: all 0.2s ease;
 }
 
@@ -242,6 +311,7 @@ button {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 6px;
   margin-bottom: 8px;
 }
 
@@ -252,14 +322,14 @@ button {
 }
 
 .schedule-badge-active {
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   font-weight: 700;
   background-color: #ffffff;
   color: #183e29;
   padding: 2px 7px;
   border-radius: 4px;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.4px;
 }
 
 .schedule-time {
@@ -296,17 +366,220 @@ button {
   color: rgba(255, 255, 255, 0.75);
 }
 
+/* ================= JADWAL SHOLAT BULANAN ================= */
+.section-monthly {
+  margin-top: 34px;
+}
+
+.monthly-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.monthly-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #183e29;
+  line-height: 1.3;
+}
+
+.monthly-subtitle {
+  font-size: 0.84rem;
+  color: #64748B;
+  margin-top: 4px;
+}
+
+.monthly-header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.monthly-filter-label {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #183e29;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.monthly-select {
+  min-width: 150px;
+}
+
+.mobile-scroll-hint {
+  display: none;
+  font-size: 0.76rem;
+  color: #64748B;
+  margin-bottom: 8px;
+  align-items: center;
+  gap: 6px;
+}
+
+.monthly-table-card {
+  background-color: #ffffff;
+  border: 1px solid #E2E8F0;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(10, 92, 54, 0.06);
+  transition: opacity 0.25s ease;
+}
+
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.monthly-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 720px;
+  font-size: 0.86rem;
+}
+
+.monthly-table thead th {
+  background-color: #E2EDE6;
+  color: #183e29;
+  font-weight: 700;
+  font-size: 0.82rem;
+  padding: 13px 12px;
+  text-align: center;
+  white-space: nowrap;
+  border-bottom: 1px solid #D1DFD6;
+}
+
+.monthly-table thead th:first-child {
+  text-align: left;
+  padding-left: 18px;
+  position: sticky;
+  left: 0;
+  z-index: 3;
+  background-color: #E2EDE6;
+}
+
+.monthly-table tbody td {
+  padding: 12px 12px;
+  text-align: center;
+  color: #334155;
+  border-bottom: 1px solid #F1F5F9;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  background-color: #ffffff;
+}
+
+.monthly-table tbody td:first-child {
+  text-align: left;
+  padding-left: 18px;
+  font-weight: 500;
+  color: #1E293B;
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background-color: #ffffff;
+}
+
+.monthly-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.monthly-table tbody tr:hover td {
+  background-color: #F8FBF9;
+}
+
+/* Highlight Baris Hari Ini */
+.monthly-table tbody tr.today-row td {
+  background-color: #E9F5EE;
+  color: #1E293B;
+  font-weight: 600;
+}
+
+.monthly-table tbody tr.today-row td:first-child {
+  color: #0E6B42;
+  font-weight: 700;
+  box-shadow: inset 3px 0 0 #183e29;
+}
+
+.monthly-table tbody tr.today-row:hover td {
+  background-color: #E1F2E8;
+}
+
+.monthly-loading {
+  text-align: center !important;
+  padding: 28px 16px !important;
+  color: #64748B !important;
+}
+
+/* ================= NOTIFIKASI TOAST ================= */
+.toast-notif {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background-color: #183e29;
+  color: #ffffff;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(16px);
+  transition: all 0.3s ease;
+  z-index: 3000;
+  max-width: calc(100% - 32px);
+}
+
+.toast-notif.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.toast-notif.peringatan {
+  background-color: #b45309;
+}
+
 /* ================= FOOTER ================= */
 .footer {
   background-color: #ffffff;
   border-top: 1px solid #e0e0e0;
-  padding: 16px 0;
+  padding: 20px 0;
   margin-top: 40px;
   text-align: center;
+  line-height: 1.5;
+}
+
+.footer .container {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.footer-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #183e29;
+  margin-bottom: 4px;
+}
+
+.footer-source {
+  font-size: 0.78rem;
+  color: #64748b;
+  margin-bottom: 6px;
 }
 
 .footer-copy {
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   color: #888888;
 }
 
@@ -326,6 +599,7 @@ button {
     flex-direction: column;
     align-items: flex-start;
     gap: 14px;
+    padding: 18px;
   }
 
   .region-right {
@@ -333,6 +607,10 @@ button {
     flex-direction: column;
     align-items: stretch;
     gap: 8px;
+  }
+
+  .select-wrap {
+    width: 100%;
   }
 
   .region-select {
@@ -343,5 +621,84 @@ button {
   .grid-schedule {
     grid-template-columns: repeat(2, 1fr);
     gap: 10px;
+  }
+
+  .monthly-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .monthly-header-right {
+    width: 100%;
+  }
+
+  .monthly-select-wrap {
+    flex: 1;
+  }
+
+  .mobile-scroll-hint {
+    display: inline-flex;
+  }
+
+  .monthly-table thead th:first-child,
+  .monthly-table tbody td:first-child {
+    box-shadow: 4px 0 8px -4px rgba(15, 23, 42, 0.14);
+  }
+
+  .monthly-table tbody tr.today-row td:first-child {
+    box-shadow: inset 3px 0 0 #183e29, 4px 0 8px -4px rgba(15, 23, 42, 0.14);
+  }
+
+  .toast-notif {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .countdown-card {
+    padding: 18px 16px;
+  }
+
+  .countdown-sholat-time h2,
+  .countdown-time {
+    font-size: 1.65rem;
+  }
+
+  .countdown-highlight {
+    font-size: 1.15rem;
+  }
+
+  .schedule-section-title {
+    font-size: 1.02rem;
+  }
+
+  .schedule-card {
+    padding: 14px;
+    min-height: 78px;
+  }
+
+  .schedule-time {
+    font-size: 1.2rem;
+  }
+
+  .monthly-title {
+    font-size: 1.08rem;
+  }
+
+  .monthly-table {
+    font-size: 0.8rem;
+  }
+
+  .monthly-table thead th,
+  .monthly-table tbody td {
+    padding: 10px 10px;
+  }
+
+  .monthly-table thead th:first-child,
+  .monthly-table tbody td:first-child {
+    padding-left: 14px;
   }
 }
