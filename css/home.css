@@ -653,13 +653,34 @@ button {
 .footer {
   background-color: #ffffff;
   border-top: 1px solid #e0e0e0;
-  padding: 16px 0;
+  padding: 20px 0;
   margin-top: 40px;
   text-align: center;
+  line-height: 1.5;
+}
+
+.footer .container {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.footer-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #183e29;
+  margin-bottom: 4px;
+}
+
+.footer-source {
+  font-size: 0.78rem;
+  color: #64748b;
+  margin-bottom: 6px;
 }
 
 .footer-copy {
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   color: #888888;
 }
 

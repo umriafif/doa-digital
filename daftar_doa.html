@@ -3,61 +3,66 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Daftar Doa</title>
+  <title>Daftar Doa - Doa & Dzikir Harian</title>
   
-  <!-- Font Google: Inter untuk UI & Amiri untuk teks Arab -->
+  <!-- Font Google untuk Arab dan Teks Utama -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
   
+  <!-- File CSS Eksternal -->
   <link rel="stylesheet" href="css/daftar_doa.css">
 </head>
 <body>
 
+  <!-- HEADER UTAMA -->
+  <header class="header">
+    <h1>Daftar Doa Harian</h1>
+    <p>Kumpulan doa harian dari kitab Hisnul Muslim</p>
+  </header>
+
   <main class="container">
-    
-    <!-- Pencarian -->
+    <!-- Tombol Kembali ke Beranda -->
+    <a href="index.html" class="btn-back-link">← Kembali</a>
+
+    <!-- Pencarian Doa -->
     <div class="search-wrapper">
-      <div class="search-box">
-        <input 
-          type="text" 
-          id="searchInput" 
-          class="search-input" 
-          placeholder="Pencarian..." 
-          autocomplete="off"
-        >
-      </div>
+      <input
+        type="text"
+        id="searchInput"
+        class="search-input"
+        placeholder="Cari doa (judul, latin, atau arti)..."
+        autocomplete="off"
+      >
     </div>
 
     <!-- Bagian Utama: Daftar Doa -->
     <div id="daftarDoaSection">
       <div class="section-header">
-        <div class="title-group">
-          <h3>Daftar Doa</h3>
-          <p>List seluruh doa yang tersedia.</p>
-        </div>
-        <div class="info-count" id="infoCount">Menampilkan 1-10</div>
+        <span class="section-title">Semua Doa</span>
+        <span class="badge-count" id="infoCount">Menampilkan 1-10</span>
       </div>
 
       <!-- Wadah List Card Doa -->
       <div class="doa-list" id="doaListContainer">
-        <!-- Card doa akan di-render secara dinamis oleh JavaScript -->
+        <!-- Card doa diisi otomatis oleh JavaScript -->
       </div>
 
       <!-- Pagination -->
-      <div class="pagination-wrapper" id="paginationContainer">
-      </div>
+      <div class="pagination-wrapper" id="paginationContainer"></div>
     </div>
-
   </main>
 
-  <!-- footer -->
+  <!-- FOOTER -->
   <footer class="footer">
     <div class="container">
-      <p class="footer-copy">&copy; 2026.</p>
+      <p class="footer-title">Doa Digital &mdash; Kumpulan Doa, Dzikir &amp; Jadwal Sholat Harian</p>
+      <p class="footer-source">Sumber: Kitab Hisnul Muslim (Dr. Sa'id bin Ali bin Wahf Al-Qahtani, Risalah Al-Haramain) &bull; Dzikir Pagi &amp; Petang dan Setelah Shalat Fardhu (Syaikh Dr. Sa'id bin Ali bin Wahf Al-Qahtani &amp; Syaikh Abdullah bin Shalih Al-Fauzan, Ma'had Al-Furqon Al-Islami) &bull; EQuran.id</p>
+      <p class="footer-copy">&copy; 2026 Doa Digital.</p>
     </div>
   </footer>
 
+  <!-- Data doa dan script daftar doa -->
   <script src="scripts/data.js"></script>
   <script src="scripts/daftar_doa.js"></script>
 </body>
