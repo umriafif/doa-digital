@@ -175,12 +175,14 @@ button {
 }
 
 .countdown-card.is-loading,
-.grid-schedule.is-loading {
+.grid-schedule.is-loading,
+.monthly-table-card.is-loading {
   opacity: 0.55;
 }
 
 .countdown-card.is-updated,
-.grid-schedule.is-updated {
+.grid-schedule.is-updated,
+.monthly-table-card.is-updated {
   animation: fadeUpdate 0.45s ease;
 }
 
@@ -364,6 +366,155 @@ button {
   color: rgba(255, 255, 255, 0.75);
 }
 
+/* ================= JADWAL SHOLAT BULANAN ================= */
+.section-monthly {
+  margin-top: 34px;
+}
+
+.monthly-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.monthly-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #183e29;
+  line-height: 1.3;
+}
+
+.monthly-subtitle {
+  font-size: 0.84rem;
+  color: #64748B;
+  margin-top: 4px;
+}
+
+.monthly-header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.monthly-filter-label {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #183e29;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.monthly-select {
+  min-width: 150px;
+}
+
+.mobile-scroll-hint {
+  display: none;
+  font-size: 0.76rem;
+  color: #64748B;
+  margin-bottom: 8px;
+  align-items: center;
+  gap: 6px;
+}
+
+.monthly-table-card {
+  background-color: #ffffff;
+  border: 1px solid #E2E8F0;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(10, 92, 54, 0.06);
+  transition: opacity 0.25s ease;
+}
+
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.monthly-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 720px;
+  font-size: 0.86rem;
+}
+
+.monthly-table thead th {
+  background-color: #E2EDE6;
+  color: #183e29;
+  font-weight: 700;
+  font-size: 0.82rem;
+  padding: 13px 12px;
+  text-align: center;
+  white-space: nowrap;
+  border-bottom: 1px solid #D1DFD6;
+}
+
+.monthly-table thead th:first-child {
+  text-align: left;
+  padding-left: 18px;
+  position: sticky;
+  left: 0;
+  z-index: 3;
+  background-color: #E2EDE6;
+}
+
+.monthly-table tbody td {
+  padding: 12px 12px;
+  text-align: center;
+  color: #334155;
+  border-bottom: 1px solid #F1F5F9;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  background-color: #ffffff;
+}
+
+.monthly-table tbody td:first-child {
+  text-align: left;
+  padding-left: 18px;
+  font-weight: 500;
+  color: #1E293B;
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background-color: #ffffff;
+}
+
+.monthly-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.monthly-table tbody tr:hover td {
+  background-color: #F8FBF9;
+}
+
+/* Highlight Baris Hari Ini */
+.monthly-table tbody tr.today-row td {
+  background-color: #E9F5EE;
+  color: #1E293B;
+  font-weight: 600;
+}
+
+.monthly-table tbody tr.today-row td:first-child {
+  color: #0E6B42;
+  font-weight: 700;
+  box-shadow: inset 3px 0 0 #183e29;
+}
+
+.monthly-table tbody tr.today-row:hover td {
+  background-color: #E1F2E8;
+}
+
+.monthly-loading {
+  text-align: center !important;
+  padding: 28px 16px !important;
+  color: #64748B !important;
+}
+
 /* ================= NOTIFIKASI TOAST ================= */
 .toast-notif {
   position: fixed;
@@ -472,6 +623,32 @@ button {
     gap: 10px;
   }
 
+  .monthly-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .monthly-header-right {
+    width: 100%;
+  }
+
+  .monthly-select-wrap {
+    flex: 1;
+  }
+
+  .mobile-scroll-hint {
+    display: inline-flex;
+  }
+
+  .monthly-table thead th:first-child,
+  .monthly-table tbody td:first-child {
+    box-shadow: 4px 0 8px -4px rgba(15, 23, 42, 0.14);
+  }
+
+  .monthly-table tbody tr.today-row td:first-child {
+    box-shadow: inset 3px 0 0 #183e29, 4px 0 8px -4px rgba(15, 23, 42, 0.14);
+  }
+
   .toast-notif {
     left: 16px;
     right: 16px;
@@ -505,5 +682,23 @@ button {
 
   .schedule-time {
     font-size: 1.2rem;
+  }
+
+  .monthly-title {
+    font-size: 1.08rem;
+  }
+
+  .monthly-table {
+    font-size: 0.8rem;
+  }
+
+  .monthly-table thead th,
+  .monthly-table tbody td {
+    padding: 10px 10px;
+  }
+
+  .monthly-table thead th:first-child,
+  .monthly-table tbody td:first-child {
+    padding-left: 14px;
   }
 }

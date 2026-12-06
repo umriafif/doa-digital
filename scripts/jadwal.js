@@ -20,7 +20,7 @@ function tampilkanToast(pesan, tipe) {
 }
 
 
-// ==================== JADWAL SHOLAT LENGKAP (API EQURAN.ID) ====================
+// ==================== JADWAL SHOLAT LENGKAP & BULANAN (API EQURAN.ID) ====================
 
 // Data cadangan jika API tidak terhubung / offline
 const FALLBACK_PRAYER_TIMES = {
@@ -39,10 +39,18 @@ const MONTH_NAMES = [
   'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
   'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
 ];
+const MONTH_SHORT_NAMES = [
+  'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun',
+  'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'
+];
 
 // Wilayah tersimpan (default: DKI Jakarta & Jakarta Pusat)
 let selectedProvinsi = localStorage.getItem('selectedProvinsi') || 'DKI Jakarta';
 let selectedKabKota = localStorage.getItem('selectedKabKota') || 'Kota Adm. Jakarta Pusat';
+
+// Bulan aktif pada tabel bulanan (default: bulan hari ini)
+let selectedBulan = new Date().getMonth() + 1;
+const selectedTahun = new Date().getFullYear();
 
 // Menyimpan waktu sholat hari ini dan penanda render terakhir
 let currentPrayerTimes = null;
@@ -70,7 +78,7 @@ function updateClock() {
   }
 }
 
-// Memperbarui countdown dan 8 kartu jadwal sholat
+// Memperbarui countdown dan 8 kartu jadwal sholat hari ini
 function updateCountdownAndCards(paksaRenderKartu) {
   if (!currentPrayerTimes) return;
 
@@ -167,6 +175,94 @@ function updateCountdownAndCards(paksaRenderKartu) {
   }
 }
 
+// Membuat jadwal bulanan cadangan jika API offline
+function buatJadwalBulanCadangan(tahun, bulan) {
+  const jumlahHari = new Date(tahun, bulan, 0).getDate();
+  const hasil = [];
+
+  for (let tgl = 1; tgl <= jumlahHari; tgl++) {
+    hasil.push({
+      tanggal: tgl,
+      imsak: FALLBACK_PRAYER_TIMES.imsak,
+      subuh: FALLBACK_PRAYER_TIMES.subuh,
+      terbit: FALLBACK_PRAYER_TIMES.terbit,
+      dhuha: FALLBACK_PRAYER_TIMES.dhuha,
+      dzuhur: FALLBACK_PRAYER_TIMES.dzuhur,
+      ashar: FALLBACK_PRAYER_TIMES.ashar,
+      maghrib: FALLBACK_PRAYER_TIMES.maghrib,
+      isya: FALLBACK_PRAYER_TIMES.isya
+    });
+  }
+
+  return hasil;
+}
+
+// Render tabel jadwal sholat 1 bulan penuh
+function renderTabelBulanan(listJadwal, provinsiName, kabkotaName, bulan, tahun) {
+  const titleEl = document.getElementById('monthlyTitle');
+  const subtitleEl = document.getElementById('monthlySubtitle');
+  const tbody = document.getElementById('monthlyTableBody');
+  if (!tbody) return;
+
+  const namaBulan = MONTH_NAMES[bulan - 1] || '';
+  const namaBulanSingkat = MONTH_SHORT_NAMES[bulan - 1] || '';
+  const jumlahHari = listJadwal.length;
+
+  if (titleEl) {
+    titleEl.textContent = `Jadwal bulan ${namaBulan}`;
+  }
+  if (subtitleEl) {
+    subtitleEl.textContent = `${kabkotaName}, ${provinsiName} \u00B7 ${jumlahHari} hari \u00B7 ${tahun}`;
+  }
+
+  const now = new Date();
+  const bulanHariIni = now.getMonth() + 1;
+  const tanggalHariIni = now.getDate();
+  const tahunHariIni = now.getFullYear();
+
+  tbody.innerHTML = listJadwal.map(function (item) {
+    const tglAngka = Number(item.tanggal);
+    const tanggalObj = new Date(tahun, bulan - 1, tglAngka);
+    const namaHari = item.hari || DAY_NAMES[tanggalObj.getDay()];
+
+    const adalahHariIni = (
+      tahun === tahunHariIni &&
+      bulan === bulanHariIni &&
+      tglAngka === tanggalHariIni
+    );
+
+    return `
+      <tr class="${adalahHariIni ? 'today-row' : ''}">
+        <td>${namaHari}, ${tglAngka} ${namaBulanSingkat}</td>
+        <td>${item.imsak || '-'}</td>
+        <td>${item.subuh || '-'}</td>
+        <td>${item.terbit || '-'}</td>
+        <td>${item.dhuha || '-'}</td>
+        <td>${item.dzuhur || '-'}</td>
+        <td>${item.ashar || '-'}</td>
+        <td>${item.maghrib || '-'}</td>
+        <td>${item.isya || '-'}</td>
+      </tr>
+    `;
+  }).join('');
+}
+
+// Fungsi bantu memanggil API jadwal 1 bulan
+async function ambilDataBulanDariApi(provinsiName, kabkotaName, bulan, tahun) {
+  const response = await fetch('https://equran.id/api/v2/shalat', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      provinsi: provinsiName,
+      kabkota: kabkotaName,
+      bulan: bulan,
+      tahun: tahun
+    })
+  });
+  const result = await response.json();
+  return (result.data && result.data.jadwal) ? result.data.jadwal : (result.jadwal || []);
+}
+
 // 1. Ambil daftar Provinsi dari API
 async function fetchProvinsi() {
   const provSelect = document.getElementById('provinsiSelect');
@@ -250,11 +346,12 @@ async function fetchKabKota(provinsiName, isUserChange) {
   await fetchJadwalSholat(provinsiName, kabSelect.value, isUserChange);
 }
 
-// 3. Ambil jadwal sholat untuk kota terpilih
+// 3. Ambil jadwal sholat hari ini + tabel bulanan untuk wilayah terpilih
 async function fetchJadwalSholat(provinsiName, kabkotaName, isUserChange) {
   const nextTimeEl = document.getElementById('nextPrayerTime');
   const countdownCard = document.getElementById('countdownCard');
   const scheduleGrid = document.getElementById('scheduleGrid');
+  const monthlyCard = document.getElementById('monthlyTableCard');
 
   if (nextTimeEl && !currentPrayerTimes) {
     nextTimeEl.textContent = 'Memuat...';
@@ -269,31 +366,26 @@ async function fetchJadwalSholat(provinsiName, kabkotaName, isUserChange) {
       scheduleGrid.classList.add('is-loading');
       scheduleGrid.classList.remove('is-updated');
     }
+    if (monthlyCard) {
+      monthlyCard.classList.add('is-loading');
+      monthlyCard.classList.remove('is-updated');
+    }
   }
 
   const now = new Date();
-  const bulan = now.getMonth() + 1;
-  const tahun = now.getFullYear();
+  const bulanHariIni = now.getMonth() + 1;
+  const tahunHariIni = now.getFullYear();
   const tanggalHariIni = now.getDate();
+
   let berhasilDariApi = false;
+  let jadwalBulanHariIni = [];
 
   try {
-    const response = await fetch('https://equran.id/api/v2/shalat', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        provinsi: provinsiName,
-        kabkota: kabkotaName,
-        bulan: bulan,
-        tahun: tahun
-      })
-    });
-    const result = await response.json();
-    const listJadwal = (result.data && result.data.jadwal) ? result.data.jadwal : (result.jadwal || []);
+    jadwalBulanHariIni = await ambilDataBulanDariApi(provinsiName, kabkotaName, bulanHariIni, tahunHariIni);
 
-    const todayData = listJadwal.find(function (item) {
+    const todayData = jadwalBulanHariIni.find(function (item) {
       return Number(item.tanggal) === tanggalHariIni;
-    }) || listJadwal[0];
+    }) || jadwalBulanHariIni[0];
 
     if (todayData) {
       currentPrayerTimes = {
@@ -317,6 +409,16 @@ async function fetchJadwalSholat(provinsiName, kabkotaName, isUserChange) {
 
   updateCountdownAndCards(true);
 
+  // Isi tabel bulanan: jika bulan aktif = bulan ini, pakai data yang sama (hemat 1 request API)
+  if (selectedBulan === bulanHariIni) {
+    const dataUntukTabel = jadwalBulanHariIni.length > 0
+      ? jadwalBulanHariIni
+      : buatJadwalBulanCadangan(selectedTahun, selectedBulan);
+    renderTabelBulanan(dataUntukTabel, provinsiName, kabkotaName, selectedBulan, selectedTahun);
+  } else {
+    await fetchJadwalBulananSaja(provinsiName, kabkotaName, selectedBulan, selectedTahun, false);
+  }
+
   if (isUserChange) {
     if (countdownCard) {
       countdownCard.classList.remove('is-loading');
@@ -328,6 +430,11 @@ async function fetchJadwalSholat(provinsiName, kabkotaName, isUserChange) {
       void scheduleGrid.offsetWidth;
       scheduleGrid.classList.add('is-updated');
     }
+    if (monthlyCard) {
+      monthlyCard.classList.remove('is-loading');
+      void monthlyCard.offsetWidth;
+      monthlyCard.classList.add('is-updated');
+    }
 
     if (berhasilDariApi) {
       tampilkanToast(`Jadwal sholat diperbarui: ${kabkotaName}, ${provinsiName}`, 'sukses');
@@ -337,10 +444,61 @@ async function fetchJadwalSholat(provinsiName, kabkotaName, isUserChange) {
   }
 }
 
+// 4. Ambil jadwal khusus tabel bulanan saat user mengganti dropdown bulan
+async function fetchJadwalBulananSaja(provinsiName, kabkotaName, bulan, tahun, tampilkanNotif) {
+  const monthlyCard = document.getElementById('monthlyTableCard');
+
+  if (monthlyCard) {
+    monthlyCard.classList.add('is-loading');
+    monthlyCard.classList.remove('is-updated');
+  }
+
+  let listJadwal = [];
+  let berhasil = false;
+
+  try {
+    listJadwal = await ambilDataBulanDariApi(provinsiName, kabkotaName, bulan, tahun);
+    if (listJadwal.length > 0) {
+      berhasil = true;
+    } else {
+      listJadwal = buatJadwalBulanCadangan(tahun, bulan);
+    }
+  } catch (error) {
+    console.error('Gagal mengambil jadwal bulanan:', error);
+    listJadwal = buatJadwalBulanCadangan(tahun, bulan);
+  }
+
+  renderTabelBulanan(listJadwal, provinsiName, kabkotaName, bulan, tahun);
+
+  if (monthlyCard) {
+    monthlyCard.classList.remove('is-loading');
+    void monthlyCard.offsetWidth;
+    monthlyCard.classList.add('is-updated');
+  }
+
+  if (tampilkanNotif) {
+    const namaBulan = MONTH_NAMES[bulan - 1] || '';
+    if (berhasil) {
+      tampilkanToast(`Menampilkan jadwal bulan ${namaBulan} ${tahun}`, 'sukses');
+    } else {
+      tampilkanToast('Gagal memuat data bulan ini, menampilkan jadwal cadangan', 'peringatan');
+    }
+  }
+}
+
 // Inisialisasi halaman jadwal sholat
 function initJadwalPage() {
   const provSelect = document.getElementById('provinsiSelect');
   const kabSelect = document.getElementById('kabkotaSelect');
+  const bulanSelect = document.getElementById('bulanSelect');
+
+  if (bulanSelect) {
+    bulanSelect.value = String(selectedBulan);
+    bulanSelect.addEventListener('change', function (e) {
+      selectedBulan = Number(e.target.value);
+      fetchJadwalBulananSaja(selectedProvinsi, selectedKabKota, selectedBulan, selectedTahun, true);
+    });
+  }
 
   if (provSelect) {
     provSelect.addEventListener('change', function (e) {
