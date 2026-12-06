@@ -9,6 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
   
   <!-- File CSS Eksternal -->
   <link rel="stylesheet" href="css/dzikir.css">
@@ -24,26 +26,53 @@
 
   <main class="container">
 
-    <div class="progress-card" id="dzikir-progress-card">
-  <div class="progress-icon">✨</div>
-  <div class="progress-content">
-    <div class="progress-title">Target Dzikir Harian</div>
-    <div class="progress-subtitle">Jangan sampai lupa berdzikir di sela kegiatan hari ini!</div>
-    <div class="progress-bar-wrapper">
-      <div class="progress-track">
-        <div class="progress-fill" id="dzikir-progress-fill" style="width: 0%;"></div>
+    <!-- Bar Atas: Tombol Kembali, Ukuran Huruf Arab & Reset Hitungan -->
+    <div class="top-action-bar">
+      <a href="index.html" class="btn-back-link">
+        <i class="fa-solid fa-arrow-left"></i> Kembali
+      </a>
+      <div class="top-controls-right">
+        <div class="font-control-wrap">
+          <span class="font-control-label"><i class="fa-solid fa-text-height"></i> Arab:</span>
+          <div class="font-size-group">
+            <button type="button" class="btn-font-size" data-size="kecil" onclick="ubahUkuranArab('kecil')" title="Perkecil Teks Arab">A-</button>
+            <button type="button" class="btn-font-size" data-size="sedang" onclick="ubahUkuranArab('sedang')" title="Ukuran Standar">A</button>
+            <button type="button" class="btn-font-size" data-size="besar" onclick="ubahUkuranArab('besar')" title="Perbesar Teks Arab">A+</button>
+          </div>
+        </div>
+        <button type="button" class="btn-reset-dzikir" id="btnResetDzikir" title="Reset hitungan dzikir hari ini">
+          <i class="fa-solid fa-rotate-left"></i> Reset
+        </button>
       </div>
-      <span class="progress-percent" id="dzikir-progress-percent">0 %</span>
     </div>
-  </div>
-</div>
+
+    <div class="progress-card" id="dzikir-progress-card">
+      <div class="progress-icon">
+        <i class="fa-solid fa-bullseye"></i>
+      </div>
+      <div class="progress-content">
+        <div class="progress-title">Target Dzikir Harian</div>
+        <div class="progress-subtitle">Jangan sampai lupa berdzikir di sela kegiatan hari ini!</div>
+        <div class="progress-bar-wrapper">
+          <div class="progress-track">
+            <div class="progress-fill" id="dzikir-progress-fill" style="width: 0%;"></div>
+          </div>
+          <span class="progress-percent" id="dzikir-progress-percent">0 %</span>
+        </div>
+      </div>
+    </div>
 
     <!-- TOMBOL FILTER 3 KELOMPOK WAKTU -->
     <div class="category-filter">
-      <button class="btn-filter active" onclick="filterGroup('pagi', 'Dzikir Pagi', 'Awali hari dengan perlindungan dan berkah Allah')">🌅 Pagi</button>
-
-      <button class="btn-filter" onclick="filterGroup('petang', 'Dzikir Petang', 'Benteng perlindungan menjelang malam tiba')">🌆 Petang</button>
-      <button class="btn-filter" onclick="filterGroup('sholat', 'Dzikir Setelah Sholat', 'Amalan utama penutup sholat fardhu')">🕌 Setelah Sholat</button>
+      <button type="button" class="btn-filter active" onclick="filterGroup(this, 'pagi', 'Dzikir Pagi', 'Awali hari dengan perlindungan dan berkah Allah')">
+        <i class="fa-solid fa-sun"></i> Pagi
+      </button>
+      <button type="button" class="btn-filter" onclick="filterGroup(this, 'petang', 'Dzikir Petang', 'Benteng perlindungan menjelang malam tiba')">
+        <i class="fa-solid fa-cloud-sun"></i> Petang
+      </button>
+      <button type="button" class="btn-filter" onclick="filterGroup(this, 'sholat', 'Dzikir Setelah Sholat', 'Amalan utama penutup sholat fardhu')">
+        <i class="fa-solid fa-mosque"></i> Setelah Sholat
+      </button>
     </div>
 
     <!-- KELOMPOK 1: DZIKIR PAGI -->
@@ -55,7 +84,7 @@
       <article class="card-doa">
         <div class="card-header">
           <span class="badge-count">Dibaca 1x</span>
-          <button class="btn-bookmark" title="Simpan ke Favorit">☆</button>
+          <button type="button" class="btn-bookmark" title="Simpan ke Favorit" aria-label="Simpan ke Favorit"><i class="fa-regular fa-star"></i></button>
         </div>
         <p class="text-arabic">أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ</p>
         <p class="text-latin">A'udzu billahi minasy syaitanir rajim</p>
@@ -68,7 +97,7 @@
       <article class="card-doa">
         <div class="card-header">
           <span class="badge-count">Dibaca 1x</span>
-          <button class="btn-bookmark" title="Simpan ke Favorit">☆</button>
+          <button type="button" class="btn-bookmark" title="Simpan ke Favorit" aria-label="Simpan ke Favorit"><i class="fa-regular fa-star"></i></button>
         </div>
         <p class="text-arabic">اَللّٰهُ لَآ اِلٰهَ اِلَّا هُوَ ۚ اَلْحَيُّ الْقَيُّوْمُ ەۚ لَا تَأْخُذُهٗ سِنَةٌ وَّلَا نَوْمٌ ۗ لَهٗ مَا فِى السَّمٰوٰتِ وَمَا فِى الْاَرْضِ ۗ مَنْ ذَا الَّذِيْ يَشْفَعُ عِنْدَهٗٓ اِلَّا بِاِذْنِهٖ ۗ يَعْلَمُ مَا بَيْنَ اَيْدِيْهِمْ وَمَا خَلْفَهُمْ ۚ وَلَا يُحِيْطُوْنَ بِشَيْءٍ مِّنْ عِلْمِهٖٓ اِلَّا بِمَا شَاۤءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمٰوٰتِ وَالْاَرْضَ ۚ وَلَا يَـُٔوْدُهٗ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيْمُ</p>
         <p class="text-latin">Allâhu lâ ilâha illâ huw, al-ḫayyul-qayyûm, lâ ta'khudzuhû sinatuw wa lâ na'ûm, lahû mâ fis-samâwâti wa mâ fil-ardl, man dzalladzî yasyfa'u 'indahû illâ bi'idznih, ya'lamu mâ baina aidîhim wa mâ khalfahum, wa lâ yuḫîthûna bisyai'im min 'ilmihî illâ bimâ syâ', wasi'a kursiyyuhus-samâwâti wal-ardl, wa lâ ya'ûduhû ḫifdhuhumâ, wa huwal-'aliyyul-'adhîm</p>
@@ -82,7 +111,7 @@
       <article class="card-doa">
         <div class="card-header">
           <span class="badge-count">Dibaca 3x</span>
-          <button class="btn-bookmark" title="Simpan ke Favorit">☆</button>
+          <button type="button" class="btn-bookmark" title="Simpan ke Favorit" aria-label="Simpan ke Favorit"><i class="fa-regular fa-star"></i></button>
         </div>
         <p class="text-arabic"> قُلْ هُوَ اللَّهُ أَحَدٌ. اللَّهُ الصَّمَدُ. لَمْ يَلِدْ وَلَمْ يُولَدْ. وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ</p>
         <p class="text-latin">Qul Huwallahu Ahad. Allahush-Shomad. Lam yalid wa lam yulad. Wa lam yakul-lahu kufuwan Ahad</p>
@@ -96,7 +125,7 @@
       <article class="card-doa">
         <div class="card-header">
           <span class="badge-count">Dibaca 3x</span>
-          <button class="btn-bookmark" title="Simpan ke Favorit">☆</button>
+          <button type="button" class="btn-bookmark" title="Simpan ke Favorit" aria-label="Simpan ke Favorit"><i class="fa-regular fa-star"></i></button>
         </div>
         <p class="text-arabic">قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ. مِن شَرِّ مَا خَلَقَ. وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ. وَمِن شَرِّ ٱلنَّفَّـٰثَـٰتِ فِى ٱلْعُقَدِ. وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ</p>
         <p class="text-latin">Qul a'udzu bi rabbil-falaq. Min syarri ma khalaq. Wa min syarri ghaasiqin idza waqab. Wa min syarrin-naffaa-thaati fil 'uqad. Wa min syarri haasidin idza hasad</p>
@@ -110,7 +139,7 @@
       <article class="card-doa">
         <div class="card-header">
           <span class="badge-count">Dibaca 3x</span>
-          <button class="btn-bookmark" title="Simpan ke Favorit">☆</button>
+          <button type="button" class="btn-bookmark" title="Simpan ke Favorit" aria-label="Simpan ke Favorit"><i class="fa-regular fa-star"></i></button>
         </div>
         <p class="text-arabic">قُلْ أَعُوذُ بِرَبِّ النَّاسِ. مَلِكِ النَّاسِ. إِلَٰهِ النَّاسِ. مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ. الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ. مِنَ الْجِنَّةِ وَالنَّاسِ</p>
         <p class="text-latin">Qul a'udzu bi rabbin-nās. Mālikin-nās. Ilāhin-nās. Min syarri l-waswās il-khannās. Alladhī yuwass wisufī ṣudūrin-nās. Minal-jinnati wan-nās</p>
@@ -124,7 +153,7 @@
       <article class="card-doa">
         <div class="card-header">
           <span class="badge-count">Dibaca 1x</span>
-          <button class="btn-bookmark" title="Simpan ke Favorit">☆</button>
+          <button type="button" class="btn-bookmark" title="Simpan ke Favorit" aria-label="Simpan ke Favorit"><i class="fa-regular fa-star"></i></button>
         </div>
         <p class="text-arabic">أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لاَ إِلَـهَ إِلاَّ اللهُ وَحْدَهُ لاَ شَرِيْكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيْرُ. رَبِّ أَسْأَلُكَ خَيْرَ مَا فِيْ هَذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ، وَأَعُوْذُ بِكَ مِنْ شَرِّ مَا فِيْ هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوْذُ بِكَ مِنَ الْكَسَلِ وَسُوْءِ الْكِبَرِ، رَبِّ أَعُوْذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ</p>
         <p class="text-latin">Asbahna wa asbahal‑mulku lillāh, wal‑ḥamdu lillāh, lā ilāha illallāhu waḥdahu lā sharīka lah, lahul‑mulku wa lahul‑ḥamd, wa huwa ‘alā kulli shay’in qadīr. Rabbi as’aluka khayra mā fī hādhā al‑yawm wa khayra mā ba‘dah, wa a‘ūdhu bika min sharri mā fī hādhā al‑yawm wa sharri mā ba‘dah. Rabbi a‘ūdhu bika minal‑kasal wa sū’il‑kibar. Rabbi a‘ūdhu bika min ‘adhābin fin‑nār wa ‘adhābin fil‑qabr</p>
@@ -138,7 +167,7 @@
       <article class="card-doa">
         <div class="card-header">
           <span class="badge-count">Dibaca 1x</span>
-          <button class="btn-bookmark" title="Simpan ke Favorit">☆</button>
+          <button type="button" class="btn-bookmark" title="Simpan ke Favorit" aria-label="Simpan ke Favorit"><i class="fa-regular fa-star"></i></button>
         </div>
         <p class="text-arabic">اَللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوْتُ وَإِلَيْكَ النُّشُوْرُ</p>
         <p class="text-latin">Allahumma bika ash-bahnaa wa bika amsaynaa wa bika nahyaa wa bika namuutu wa ilaikan nusyuur</p>
@@ -152,7 +181,7 @@
       <article class="card-doa">
         <div class="card-header">
           <span class="badge-count">Dibaca 1x</span>
-          <button class="btn-bookmark" title="Simpan ke Favorit">☆</button>
+          <button type="button" class="btn-bookmark" title="Simpan ke Favorit" aria-label="Simpan ke Favorit"><i class="fa-regular fa-star"></i></button>
         </div>
         <p class="text-arabic">اَللَّهُمَّ أَنْتَ رَبِّيْ لاَ إِلَـهَ إِلاَّ أَنْتَ، خَلَقْتَنِيْ وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوْذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوْءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوْءُ بِذَنْبِيْ فَاغْفِرْ لِيْ فَإِنَّهُ لاَ يَغْفِرُ الذُّنُوْبَ إِلاَّ أَنْتَ</p>
         <p class="text-latin">Allahumma anta robbii laa ilaha illa anta, kholaqtanii wa anaa ‘abduka wa anaa ‘ala ‘ahdika wa wa’dika mas-tatho’tu. A’udzu bika min syarri maa shona’tu. Abu-u laka bi ni’matika ‘alayya wa abu-u bi dzambii. Fagh-firlii fainnahu laa yagh-firudz dzunuuba illa anta</p>
@@ -166,7 +195,7 @@
       <article class="card-doa">
         <div class="card-header">
           <span class="badge-count">Dibaca 3x</span>
-          <button class="btn-bookmark" title="Simpan ke Favorit">☆</button>
+          <button type="button" class="btn-bookmark" title="Simpan ke Favorit" aria-label="Simpan ke Favorit"><i class="fa-regular fa-star"></i></button>
         </div>
         <p class="text-arabic">اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اَللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ، اللَّهُمَّ إِنِّي أَعُوْذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ، وَأَعُوْذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، لَا إِلَهَ إِلَّا أَنْتَ</p>
         <p class="text-latin">Allahumma 'afinii fi badanii, Allahumma 'afinii fi sam'ii, allahumma 'afinii fi basarii, laa ilaha illa anta, Allahumma innii a'udzu bika minad dhalimi wa al-faqri, wa a'udzu bika min 'adhab al-qabri, laa ilaha illa anta</p>
@@ -180,7 +209,7 @@
       <article class="card-doa">
         <div class="card-header">
           <span class="badge-count">Dibaca 1x</span>
-          <button class="btn-bookmark" title="Simpan ke Favorit">☆</button>
+          <button type="button" class="btn-bookmark" title="Simpan ke Favorit" aria-label="Simpan ke Favorit"><i class="fa-regular fa-star"></i></button>
         </div>
         <p class="text-arabic">اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي. اللَّهُمَّ اسْتُرْ عَوْرَاتِي وَآمِنْ رَوْعَاتِي. اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَيَّ، وَمِنْ خَلْفِيَّ، وَعَنْ يَمِينِي وَعَنْ شِمَالِي، وَمِنْ فَوْقِيَّ، وَأَعُوْذُ بِعَظَمَتِكَ أَنْ أَغْتَالَ مِنْ تَحْتِي</p>
         <p class="text-latin">Allahumma innii as'aluka al-'afwa wa al-'aafiyata fi ad-dunyaa wa al-aakhirah, Allahumma innii as'aluka al-'afwa wa al-'aafiyata fi deenii wa ad-dunyaa'i wa ahlii wa maalii. Allahumma istur 'awraatii wa amin rau'atii. Allahumma ihfazh-ni min baini yadaiya, wa min khalfiyya, wa 'an yameeni wa 'an syimaali, wa min fawqiyya, wa a'udzu bighozlika an aghthala min tahtiiy</p>
@@ -194,7 +223,7 @@
       <article class="card-doa">
         <div class="card-header">
           <span class="badge-count">Dibaca 1x</span>
-          <button class="btn-bookmark" title="Simpan ke Favorit">☆</button>
+          <button type="button" class="btn-bookmark" title="Simpan ke Favorit" aria-label="Simpan ke Favorit"><i class="fa-regular fa-star"></i></button>
         </div>
         <p class="text-arabic">ًاللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيْكَهُ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَعُوْذُ بِكَ مِنْ شَرِّ نَفْسِي، وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ، وَأَنْ أَقْتَرِفَ عَلَى نَفْسِي سُوْءًا أَوْ أَجُرُّهُ إِلَى مُسْلِمٍ</p>
         <p class="text-latin">Allahumma 'aalimal ghaibi wasy syahaadah, faathiras samaawaati wal ardh, rabba kulli syai-in wa maliikah. Asyhadu alla ilaha illa anta. A'udzu bika min syarri nafsii, wa min syarrisy syaythaani wa syirkihi, wa an aqtarifa 'alaa nafsii suu-an aw ajurrohu ilaa muslim</p>
@@ -208,7 +237,7 @@
       <article class="card-doa">
         <div class="card-header">
           <span class="badge-count">Dibaca 3x</span>
-          <button class="btn-bookmark" title="Simpan ke Favorit">☆</button>
+          <button type="button" class="btn-bookmark" title="Simpan ke Favorit" aria-label="Simpan ke Favorit"><i class="fa-regular fa-star"></i></button>
         </div>
         <p class="text-arabic">بِسْمِ اللهِ لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ</p>
         <p class="text-latin">Bismillāh (alladzī) lā yaḍurru ma'asmihi syai'un fil arḍi wa lā fis samā'i wa huwas samī'ul 'alīm</p>
@@ -222,7 +251,7 @@
       <article class="card-doa">
         <div class="card-header">
           <span class="badge-count">Dibaca 3x</span>
-          <button class="btn-bookmark" title="Simpan ke Favorit">☆</button>
+          <button type="button" class="btn-bookmark" title="Simpan ke Favorit" aria-label="Simpan ke Favorit"><i class="fa-regular fa-star"></i></button>
         </div>
         <p class="text-arabic">رَضِيْتُ بِاللهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ صَلى اللَّهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا</p>
         <p class="text-latin">Radhitu billahi rabba, wa bil-islami dina, wa bi-Muhammadin shallallahu 'alaihi wa sallama nabiyya</p>
@@ -236,7 +265,7 @@
       <article class="card-doa">
         <div class="card-header">
           <span class="badge-count">Dibaca 1x</span>
-          <button class="btn-bookmark" title="Simpan ke Favorit">☆</button>
+          <button type="button" class="btn-bookmark" title="Simpan ke Favorit" aria-label="Simpan ke Favorit"><i class="fa-regular fa-star"></i></button>
         </div>
         <p class="text-arabic">يَا حَيُّ يَا قَيُّوْمُ بِرَحْمَتِكَ أَسْتَغِيْثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ</p>
         <p class="text-latin">Yaa Hayyu yaa Qayyuumu bi-rahmatika astaghiitsu, ashlih lii sya'nii kullahu wa laa takilnii ilaa nafsii tharfata 'ain</p>
@@ -250,7 +279,7 @@
       <article class="card-doa">
         <div class="card-header">
           <span class="badge-count">Dibaca 1x</span>
-          <button class="btn-bookmark" title="Simpan ke Favorit">☆</button>
+          <button type="button" class="btn-bookmark" title="Simpan ke Favorit" aria-label="Simpan ke Favorit"><i class="fa-regular fa-star"></i></button>
         </div>
         <p class="text-arabic">أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ رَبِّ الْعَالَمِينَ، اَللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ هَذَا الْيَوْمِ: فَتْحَهُ، وَنَصْرَهُ وَنُوْرَهُ، وَبَرَكَتَهُ، وَهُدَاهُ، وَأَعُوْذُ بِكَ مِنْ شَرِّ مَا فِيْهِ وَشَرِّ مَا بَعْدَهُ</p>
         <p class="text-latin">Ashbaḥnā wa ashbaḥal mulku lillāhi rabbil 'ālamīn. Allāhumma innī as'aluka khaira hādzal yaumi: fatḥahu, wa nashrahu, wa nūrahu, wa barakatahu, wa hudāhu, wa a'ūdzu bika min syarri mā fīhi wa syarri mā ba'dah</p>
@@ -264,7 +293,7 @@
       <article class="card-doa">
         <div class="card-header">
           <span class="badge-count">Dibaca 1x</span>
-          <button class="btn-bookmark" title="Simpan ke Favorit">☆</button>
+          <button type="button" class="btn-bookmark" title="Simpan ke Favorit" aria-label="Simpan ke Favorit"><i class="fa-regular fa-star"></i></button>
         </div>
         <p class="text-arabic">أَصْبَحْنَا عَلَى فِطْرَةِ الإِسْلَامِ وَعَلَى كَلِمَةِ الإِخْلاصِ، وَعَلَى دِيْنِ نَبِيِّنَا مُحَمَّدٍ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ، وَعَلَى مِلَّةِ أَبِيْنَا إِبْرَاهِيمَ، حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِينَ</p>
         <p class="text-latin">Ashbahnaa 'alaa fithratil islaam, wa 'alaa kalimatil ikhlaash, wa 'alaa diini nabiyyinaa muhammadin shallallahu 'alaihi wa sallam, wa 'alaa millati abiinaa ibraahiima haniifan musliman wa maa kaana minal musyrikiin</p>
@@ -278,7 +307,7 @@
       <article class="card-doa">
         <div class="card-header">
           <span class="badge-count">Dibaca 100x</span>
-          <button class="btn-bookmark" title="Simpan ke Favorit">☆</button>
+          <button type="button" class="btn-bookmark" title="Simpan ke Favorit" aria-label="Simpan ke Favorit"><i class="fa-regular fa-star"></i></button>
         </div>
         <p class="text-arabic">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</p>
         <p class="text-latin">Subhanallahi wa bihamdihi</p>
@@ -292,7 +321,7 @@
       <article class="card-doa">
         <div class="card-header">
           <span class="badge-count">Dibaca 10x</span>
-          <button class="btn-bookmark" title="Simpan ke Favorit">☆</button>
+          <button type="button" class="btn-bookmark" title="Simpan ke Favorit" aria-label="Simpan ke Favorit"><i class="fa-regular fa-star"></i></button>
         </div>
         <p class="text-arabic">لَا إِلَهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ</p>
         <p class="text-latin">Lā ilāha illallāhu waḥdahu lā syarīka lah, lahul-mulku wa lahul-ḥamdu wa huwa 'alā kulli syai'in qadīr</p>
@@ -306,7 +335,7 @@
       <article class="card-doa">
         <div class="card-header">
           <span class="badge-count">Dibaca 3x</span>
-          <button class="btn-bookmark" title="Simpan ke Favorit">☆</button>
+          <button type="button" class="btn-bookmark" title="Simpan ke Favorit" aria-label="Simpan ke Favorit"><i class="fa-regular fa-star"></i></button>
         </div>
         <p class="text-arabic">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ: عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ وَمِدَادَ كَلِمَاتِهِ</p>
         <p class="text-latin">Subhanallahi wa bihamdihi, 'adada khalqihi, wa ridha nafsihi, wa zinata 'arsyihi, wa midada kalimatihi</p>
@@ -320,7 +349,7 @@
       <article class="card-doa">
         <div class="card-header">
           <span class="badge-count">Dibaca 1x</span>
-          <button class="btn-bookmark" title="Simpan ke Favorit">☆</button>
+          <button type="button" class="btn-bookmark" title="Simpan ke Favorit" aria-label="Simpan ke Favorit"><i class="fa-regular fa-star"></i></button>
         </div>
         <p class="text-arabic">اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا</p>
         <p class="text-latin">Allahumma innii as'aluka 'ilman naafi'an, wa rizqan thoyyiban, wa 'amalan mutaqabbalan</p>
@@ -334,7 +363,7 @@
       <article class="card-doa">
         <div class="card-header">
           <span class="badge-count">Dibaca 100x</span>
-          <button class="btn-bookmark" title="Simpan ke Favorit">☆</button>
+          <button type="button" class="btn-bookmark" title="Simpan ke Favorit" aria-label="Simpan ke Favorit"><i class="fa-regular fa-star"></i></button>
         </div>
         <p class="text-arabic">أَسْتَغْفِرُ اللَّهَ وَأَتُوْبُ إِلَيْهِ</p>
         <p class="text-latin">Astaghfirullaha wa atubu ilayh</p>
@@ -348,7 +377,7 @@
       <article class="card-doa">
         <div class="card-header">
           <span class="badge-count">Dibaca 10x</span>
-          <button class="btn-bookmark" title="Simpan ke Favorit">☆</button>
+          <button type="button" class="btn-bookmark" title="Simpan ke Favorit" aria-label="Simpan ke Favorit"><i class="fa-regular fa-star"></i></button>
         </div>
         <p class="text-arabic">اللَّهُمَّ صَلَّ وَسَلَّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ</p>
         <p class="text-latin">Allāhumma ṣalli wa sallim ‘alā nabiyyinā Muḥammad</p>
@@ -370,7 +399,7 @@
       <article class="card-doa">
         <div class="card-header">
           <span class="badge-count">Dibaca 1x</span>
-          <button class="btn-bookmark" title="Simpan ke Favorit">☆</button>
+          <button type="button" class="btn-bookmark" title="Simpan ke Favorit" aria-label="Simpan ke Favorit"><i class="fa-regular fa-star"></i></button>
         </div>
         <p class="text-arabic">أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ</p>
         <p class="text-latin">A'udzu billahi minasy syaitanir rajim</p>
@@ -383,7 +412,7 @@
       <article class="card-doa">
         <div class="card-header">
           <span class="badge-count">Dibaca 1x</span>
-          <button class="btn-bookmark" title="Simpan ke Favorit">☆</button>
+          <button type="button" class="btn-bookmark" title="Simpan ke Favorit" aria-label="Simpan ke Favorit"><i class="fa-regular fa-star"></i></button>
         </div>
         <p class="text-arabic">اَللّٰهُ لَآ اِلٰهَ اِلَّا هُوَ ۚ اَلْحَيُّ الْقَيُّوْمُ ەۚ لَا تَأْخُذُهٗ سِنَةٌ وَّلَا نَوْمٌ ۗ لَهٗ مَا فِى السَّمٰوٰتِ وَمَا فِى الْاَرْضِ ۗ مَنْ ذَا الَّذِيْ يَشْفَعُ عِنْدَهٗٓ اِلَّا بِاِذْنِهٖ ۗ يَعْلَمُ مَا بَيْنَ اَيْدِيْهِمْ وَمَا خَلْفَهُمْ ۚ وَلَا يُحِيْطُوْنَ بِشَيْءٍ مِّنْ عِلْمِهٖٓ اِلَّا بِمَا شَاۤءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمٰوٰتِ وَالْاَرْضَ ۚ وَلَا يَـُٔوْدُهٗ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيْمُ</p>
         <p class="text-latin">Allâhu lâ ilâha illâ huw, al-ḫayyul-qayyûm, lâ ta'khudzuhû sinatuw wa lâ na'ûm, lahû mâ fis-samâwâti wa mâ fil-ardl, man dzalladzî yasyfa'u 'indahû illâ bi'idznih, ya'lamu mâ baina aidîhim wa mâ khalfahum, wa lâ yuḫîthûna bisyai'im min 'ilmihî illâ bimâ syâ', wasi'a kursiyyuhus-samâwâti wal-ardl, wa lâ ya'ûduhû ḫifdhuhumâ, wa huwal-'aliyyul-'adhîm</p>
@@ -397,7 +426,7 @@
       <article class="card-doa">
         <div class="card-header">
           <span class="badge-count">Dibaca 3x</span>
-          <button class="btn-bookmark" title="Simpan ke Favorit">☆</button>
+          <button type="button" class="btn-bookmark" title="Simpan ke Favorit" aria-label="Simpan ke Favorit"><i class="fa-regular fa-star"></i></button>
         </div>
         <p class="text-arabic">قُلْ هُوَ اللَّهُ أَحَدٌ. اللَّهُ الصَّمَدُ. لَمْ يَلِدْ وَلَمْ يُولَدْ. وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ</p>
         <p class="text-latin">Qul Huwallahu Ahad. Allahush-Shomad. Lam yalid wa lam yulad. Wa lam yakul-lahu kufuwan Ahad</p>
@@ -411,7 +440,7 @@
       <article class="card-doa">
         <div class="card-header">
           <span class="badge-count">Dibaca 3x</span>
-          <button class="btn-bookmark" title="Simpan ke Favorit">☆</button>
+          <button type="button" class="btn-bookmark" title="Simpan ke Favorit" aria-label="Simpan ke Favorit"><i class="fa-regular fa-star"></i></button>
         </div>
         <p class="text-arabic">قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ. مِن شَرِّ مَا خَلَقَ. وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ. وَمِن شَرِّ ٱلنَّفَّـٰثَـٰتِ فِى ٱلْعُقَدِ. وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ</p>
         <p class="text-latin">Qul a'udzu bi rabbil-falaq. Min syarri ma khalaq. Wa min syarri ghaasiqin idza waqab. Wa min syarrin-naffaa-thaati fil 'uqad. Wa min syarri haasidin idza hasad</p>
@@ -425,7 +454,7 @@
       <article class="card-doa">
         <div class="card-header">
           <span class="badge-count">Dibaca 3x</span>
-          <button class="btn-bookmark" title="Simpan ke Favorit">☆</button>
+          <button type="button" class="btn-bookmark" title="Simpan ke Favorit" aria-label="Simpan ke Favorit"><i class="fa-regular fa-star"></i></button>
         </div>
         <p class="text-arabic">قُلْ أَعُوذُ بِرَبِّ النَّاسِ. مَلِكِ النَّاسِ. إِلَٰهِ النَّاسِ. مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ. الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ. مِنَ الْجِنَّةِ وَالنَّاسِ</p>
         <p class="text-latin">Qul a'udzu bi rabbin-nās. Mālikin-nās. Ilāhin-nās. Min syarri l-waswās il-khannās. Alladhī yuwass wisufī ṣudūrin-nās. Minal-jinnati wan-nās</p>
@@ -439,7 +468,7 @@
       <article class="card-doa">
         <div class="card-header">
           <span class="badge-count">Dibaca 1x</span>
-          <button class="btn-bookmark" title="Simpan ke Favorit">☆</button>
+          <button type="button" class="btn-bookmark" title="Simpan ke Favorit" aria-label="Simpan ke Favorit"><i class="fa-regular fa-star"></i></button>
         </div>
         <p class="text-arabic">أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللهُ وَحْدَهُ لا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذِهِ اللَّيْلَةِ وَخَيْرَ مَا بَعْدَهَا، وَأَعُوذُبِكَ مِنْ شَرِّ مَا فِي هَذِهِ اللَّيْلَةِ وَشَرَ مَا بَعْدَهَا، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُبِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابِ فِي الْقَبْرِ</p>
         <p class="text-latin">Amsaynā wa-amsal-mulku lillāh, wal-ḥamdu lillāh, lā ilāha illallāhu waḥdahu lā sharīka lah, lahul-mulku wa-lahul-ḥamdu, wa-huwa ‘alā kulli shay'in qadīr. Rabbi as'aluka khayra mā fī hādhihil-laylati wa-khayra mā ba‘dahā, wa-a‘ūdhu bika min sharri mā fī hādhihil-laylati wa-sharri mā ba‘dahā. Rabbi a‘ūdhu bika minal-kasali wa-sū'il-kibar. Rabbi a‘ūdhu bika min ‘adhābin fin-nāri wa-‘adhābin fil-qabr</p>
@@ -453,7 +482,7 @@
       <article class="card-doa">
         <div class="card-header">
           <span class="badge-count">Dibaca 1x</span>
-          <button class="btn-bookmark" title="Simpan ke Favorit">☆</button>
+          <button type="button" class="btn-bookmark" title="Simpan ke Favorit" aria-label="Simpan ke Favorit"><i class="fa-regular fa-star"></i></button>
         </div>
         <p class="text-arabic">اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ تَمُوْتُ وَإِلَيْكَ الْمَصِيرُ</p>
         <p class="text-latin">Allāhumma bika amsaynā, wa bika aṣbaḥnā, wa bika naḥyā, wa bika namūtu, wa ilaykal-maṣīr</p>
@@ -467,7 +496,7 @@
       <article class="card-doa">
         <div class="card-header">
           <span class="badge-count">Dibaca 1x</span>
-          <button class="btn-bookmark" title="Simpan ke Favorit">☆</button>
+          <button type="button" class="btn-bookmark" title="Simpan ke Favorit" aria-label="Simpan ke Favorit"><i class="fa-regular fa-star"></i></button>
         </div>
         <p class="text-arabic">اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي؛ فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ</p>
         <p class="text-latin">Allahumma anta rabbi la ilaha illa anta, khalaqtani wa ana 'abduka, wa ana 'ala 'ahdika wa wa'dika mastatha'tu, a'udzu bika min syarri ma shana'tu, abu'u laka bini'matika 'alayya, wa abu'u bidzanbi faghfir li fa innahu la yaghfirudz-dzunuba illa anta</p>
@@ -481,7 +510,7 @@
       <article class="card-doa">
         <div class="card-header">
           <span class="badge-count">Dibaca 3x</span>
-          <button class="btn-bookmark" title="Simpan ke Favorit">☆</button>
+          <button type="button" class="btn-bookmark" title="Simpan ke Favorit" aria-label="Simpan ke Favorit"><i class="fa-regular fa-star"></i></button>
         </div>
         <p class="text-arabic">اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَامِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ، اللَّهُمَّ إِنِّي أَعُوْدُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، لَا إِلَهَ إِلَّا أَنْتَ</p>
         <p class="text-latin">Allāhumma 'āfinī fī badanī, Allāhumma 'āfinī fī sam'ī, Allāhumma 'āfinī fī baṣarī, lā ilāha illā anta. Allāhumma innī a'ūdhu bika minal-kufri wal-faqri, wa a'ūdhu bika min 'adhābil-qabri, lā ilāha illā anta</p>
@@ -495,7 +524,7 @@
       <article class="card-doa">
         <div class="card-header">
           <span class="badge-count">Dibaca 1x</span>
-          <button class="btn-bookmark" title="Simpan ke Favorit">☆</button>
+          <button type="button" class="btn-bookmark" title="Simpan ke Favorit" aria-label="Simpan ke Favorit"><i class="fa-regular fa-star"></i></button>
         </div>
         <p class="text-arabic">اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي. اللَّهُمَّ اسْتُرُ عَوْرَاتِي وَآمِنْ رَوْعَاتِي اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَيَّ، وَمِنْ خَلْفِي، وَعَنْ يَمِينِي وَعَنْ شِمَالِي، وَمِنْ فَوْقِي، وَأَعُوْذُ بِعَظَمَتِكَ أَنْ أَعْتَالَ مِنْ تَحْتِي</p>
         <p class="text-latin">Allāhumma innī as’alukal-‘afwa wal-‘āfiyata fid-dunyā wal-ākhirah. Allāhumma innī as’alukal-‘afwa wal-‘āfiyata fī dīnī wa dunyāya wa ahlī wa mālī. Allāhummastur ‘aurātī wa āmin rau‘ātī. Allāhummahfazhnī min baini yadayya, wa min khalfī, wa ‘an yamīnī, wa ‘an syimālī, wa min fauqī, wa a‘ūdzu bi‘azhamatika an ughtāla min tahtī</p>
@@ -509,7 +538,7 @@
       <article class="card-doa">
         <div class="card-header">
           <span class="badge-count">Dibaca 1x</span>
-          <button class="btn-bookmark" title="Simpan ke Favorit">☆</button>
+          <button type="button" class="btn-bookmark" title="Simpan ke Favorit" aria-label="Simpan ke Favorit"><i class="fa-regular fa-star"></i></button>
         </div>
         <p class="text-arabic">اللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيْكَهُ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَعُوذُ بِكَ مِنْ شَرَّ نَفْسِي، وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ، وَأَنْ أَقْتَرِفَ عَلَى نَفْسِي سُوْءًا أَوْ أَجْرُهُ إِلَى مُسْلِمٍ</p>
         <p class="text-latin">Allāhumma 'ālimal-ghaibi wasy-syahādah, fāthiras-samāwāti wal-ardh, rabba kulli syai'in wa malīkah, asyhadu al-lā ilāha illā anta, a'ūdzu bika min syarri nafsī, wa min syarrisy-syaithāni wa syirkih, wa an aqtarifa 'alā nafsī sū'an au ajurrahu ilā muslim</p>
@@ -523,7 +552,7 @@
       <article class="card-doa">
         <div class="card-header">
           <span class="badge-count">Dibaca 3x</span>
-          <button class="btn-bookmark" title="Simpan ke Favorit">☆</button>
+          <button type="button" class="btn-bookmark" title="Simpan ke Favorit" aria-label="Simpan ke Favorit"><i class="fa-regular fa-star"></i></button>
         </div>
         <p class="text-arabic">بِسْمِ اللهِ لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ</p>
         <p class="text-latin">Bismillāhilladzī lā yaḍurru ma'asmihi syai'un fil-arḍi wa lā fis-samā'i wa huwas-samī'ul-'alīm</p>
@@ -537,7 +566,7 @@
       <article class="card-doa">
         <div class="card-header">
           <span class="badge-count">Dibaca 3x</span>
-          <button class="btn-bookmark" title="Simpan ke Favorit">☆</button>
+          <button type="button" class="btn-bookmark" title="Simpan ke Favorit" aria-label="Simpan ke Favorit"><i class="fa-regular fa-star"></i></button>
         </div>
         <p class="text-arabic">رَضِيْتُ بِاللهِ رَبَّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ صَلى اللَّهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا</p>
         <p class="text-latin">Radhītu billāhi rabbā, wa bil-islāmi dīnā, wa bi-Muḥammadin ṣallallāhu ‘alaihi wa sallama nabiyyā</p>
@@ -551,7 +580,7 @@
       <article class="card-doa">
         <div class="card-header">
           <span class="badge-count">Dibaca 1x</span>
-          <button class="btn-bookmark" title="Simpan ke Favorit">☆</button>
+          <button type="button" class="btn-bookmark" title="Simpan ke Favorit" aria-label="Simpan ke Favorit"><i class="fa-regular fa-star"></i></button>
         </div>
         <p class="text-arabic">يَا حَيُّ يَا قَيُّوْمُ بِرَحْمَتِكَ أَسْتَغِيْتُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ</p>
         <p class="text-latin">Yaa Hayyu yaa Qayyuumu bi-rahmatika astaghiitsu, ashlih lii sya'nii kullahu wa laa takilnii ilaa nafsii tharfata 'ain</p>
@@ -565,7 +594,7 @@
       <article class="card-doa">
         <div class="card-header">
           <span class="badge-count">Dibaca 1x</span>
-          <button class="btn-bookmark" title="Simpan ke Favorit">☆</button>
+          <button type="button" class="btn-bookmark" title="Simpan ke Favorit" aria-label="Simpan ke Favorit"><i class="fa-regular fa-star"></i></button>
         </div>
         <p class="text-arabic">أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ رَبِّ الْعَالَمِينَ، اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ هَذِهِ اللَّيْلَةِ فَتْحَهَا، وَنَصْرَهَا، وَنُوْرَهَا، وَبَرَكَتَهَا، وَهُدَاهَا، وَأَعُوْذُ بِكَ مِنْ شَرِّ مَا فِيْهَا وَشَرِّ مَا بَعْدَهَا</p>
         <p class="text-latin">Amsainaa wa amsal mulku lillaahi rabbil ‘aalamiin. Allaahumma innii as’aluka khaira haadzihil lailah: fathahaa, wa nashrahaa, wa nuurahaa, wa barakatahaa, wa hudaahaa. Wa a’uudzu bika min syarri maa fiihaa wa syarri maa ba’dahaa</p>
@@ -579,7 +608,7 @@
       <article class="card-doa">
         <div class="card-header">
           <span class="badge-count">Dibaca 1x</span>
-          <button class="btn-bookmark" title="Simpan ke Favorit">☆</button>
+          <button type="button" class="btn-bookmark" title="Simpan ke Favorit" aria-label="Simpan ke Favorit"><i class="fa-regular fa-star"></i></button>
         </div>
         <p class="text-arabic">أَمْسَيْنَا عَلَى فِطْرَةِ الْإِسْلَامِ وَعَلَى كَلِمَةِ الإِخْلَاصِ، وَعَلَى دِيْنِ نَبِيِّنَا مُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، وَعَلَى مِلَّةِ أَبِيْنَا إِبْرَاهِيمَ، حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِينَ</p>
         <p class="text-latin">Amsaynā ‘alā fiṭratil-Islām, wa ‘alā kalimatil-ikhlāṣ, wa ‘alā dīni nabiyyinā Muḥammadin ṣallallāhu ‘alayhi wa sallam, wa ‘alā millati abīnā Ibrāhīma ḥanīfan musliman wa mā kāna minal-musyrikīn</p>
@@ -593,7 +622,7 @@
       <article class="card-doa">
         <div class="card-header">
           <span class="badge-count">Dibaca 100x</span>
-          <button class="btn-bookmark" title="Simpan ke Favorit">☆</button>
+          <button type="button" class="btn-bookmark" title="Simpan ke Favorit" aria-label="Simpan ke Favorit"><i class="fa-regular fa-star"></i></button>
         </div>
         <p class="text-arabic">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</p>
         <p class="text-latin">Subhanallahi wa bihamdihi</p>
@@ -607,7 +636,7 @@
       <article class="card-doa">
         <div class="card-header">
           <span class="badge-count">Dibaca 10x</span>
-          <button class="btn-bookmark" title="Simpan ke Favorit">☆</button>
+          <button type="button" class="btn-bookmark" title="Simpan ke Favorit" aria-label="Simpan ke Favorit"><i class="fa-regular fa-star"></i></button>
         </div>
         <p class="text-arabic">لَا إِلَهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ</p>
         <p class="text-latin">Lā ilāha illallāhu waḥdahu lā syarīka lah, lahul-mulku wa lahul-ḥamdu wa huwa 'alā kulli syai'in qadīr</p>
@@ -621,7 +650,7 @@
       <article class="card-doa">
         <div class="card-header">
           <span class="badge-count">Dibaca 3x</span>
-          <button class="btn-bookmark" title="Simpan ke Favorit">☆</button>
+          <button type="button" class="btn-bookmark" title="Simpan ke Favorit" aria-label="Simpan ke Favorit"><i class="fa-regular fa-star"></i></button>
         </div>
         <p class="text-arabic">أَعُوْذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ</p>
         <p class="text-latin">A'ūdzu bikalimātillāhi-t-tāmmāti min syarri mā khalaq</p>
@@ -635,7 +664,7 @@
       <article class="card-doa">
         <div class="card-header">
           <span class="badge-count">Dibaca 10x</span>
-          <button class="btn-bookmark" title="Simpan ke Favorit">☆</button>
+          <button type="button" class="btn-bookmark" title="Simpan ke Favorit" aria-label="Simpan ke Favorit"><i class="fa-regular fa-star"></i></button>
         </div>
         <p class="text-arabic">اللَّهُمَّ صَلَّ وَسَلَّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ</p>
         <p class="text-latin">Allāhumma ṣalli wa sallim ‘alā nabiyyinā Muḥammad</p>
@@ -657,7 +686,7 @@
       <article class="card-doa">
         <div class="card-header">
           <span class="badge-count">Dibaca 3x</span>
-          <button class="btn-bookmark" title="Simpan ke Favorit">☆</button>
+          <button type="button" class="btn-bookmark" title="Simpan ke Favorit" aria-label="Simpan ke Favorit"><i class="fa-regular fa-star"></i></button>
         </div>
         <p class="text-arabic">أَسْتَغْفِرُ اللَّهَ</p>
         <p class="text-latin">Astaghfirullah</p>
@@ -671,7 +700,7 @@
       <article class="card-doa">
         <div class="card-header">
           <span class="badge-count">Dibaca 1x</span>
-          <button class="btn-bookmark" title="Simpan ke Favorit">☆</button>
+          <button type="button" class="btn-bookmark" title="Simpan ke Favorit" aria-label="Simpan ke Favorit"><i class="fa-regular fa-star"></i></button>
         </div>
         <p class="text-arabic">اَللّهُمَّ اَنْتَ السَّلاَمُ، وَمِنْكَ السَّلاَمُ، تَبَارَكْتَ يَاذَاْلجَلاَلِ وَاْلاِكْرَامِ</p>
         <p class="text-latin">Allahumma antas-salaam wa minkas-salaam, tabarakta yaa dhal-jalaali wal-ikraam</p>
@@ -685,7 +714,7 @@
       <article class="card-doa">
         <div class="card-header">
           <span class="badge-count">Dibaca 1x</span>
-          <button class="btn-bookmark" title="Simpan ke Favorit">☆</button>
+          <button type="button" class="btn-bookmark" title="Simpan ke Favorit" aria-label="Simpan ke Favorit"><i class="fa-regular fa-star"></i></button>
         </div>
         <p class="text-arabic">لا إِلَهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرُ، اللَّهُمَّ لَا مَانِعَ لِمَا أَعْطَيْتَ وَلَا مُعْطِيَ لِمَا مَنَعْتَ وَلَا يَنْفَعُ ذَا الْجَدِ مِنْكَ الْجَدُّ</p>
         <p class="text-latin">La ilaha illallahu wahdahu la sharika lah, lahul-mulku wa lahul-hamdu wa huwa 'ala kulli shay'in qadir, allahumma la mānifa lima a'tayt wa la mu'tiya lima mana'ta wa la yanfa'u dha al-jaddi minaka al-jadd</p>
@@ -699,7 +728,7 @@
       <article class="card-doa">
         <div class="card-header">
           <span class="badge-count">Dibaca 1x</span>
-          <button class="btn-bookmark" title="Simpan ke Favorit">☆</button>
+          <button type="button" class="btn-bookmark" title="Simpan ke Favorit" aria-label="Simpan ke Favorit"><i class="fa-regular fa-star"></i></button>
         </div>
         <p class="text-arabic">لا إِلَهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرُ، لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ، لَا إِلَهَ إِلَّا اللهُ وَلَا نَعْبُدُ إِلَّا إِيَّاهُ، لَهُ النِعْمَةُ وَلَهُ الْفَضْلُ وَلَهُ الثَّنَاءُ الْحَسَنُ، لَا إِلَهَ إِلَّا الله مُخْلِصِينَ لَهُ الدِّينَ وَلَوْ كَرِهَ الْكَافِرُوْنَ</p>
         <p class="text-latin">Laa ilaha illallah wahdahu laa syarika lah, lahul mulku wa lahul hamdu wa huwa 'ala kulli syai-in qodiir, laa hawla wa laa quwwata illa billah, laa ilaha illallah wa laa na'budu illa iyyaah, lahun ni'mah wa lahul fadhlu wa lahuts tsanaaul hasan, laa ilaha illallahu mukhlishiina lahud diin wa law karihal kaafiruun</p>
@@ -713,7 +742,7 @@
       <article class="card-doa">
         <div class="card-header">
           <span class="badge-count">Dibaca 10x (Subuh & Maghrib)</span>
-          <button class="btn-bookmark" title="Simpan ke Favorit">☆</button>
+          <button type="button" class="btn-bookmark" title="Simpan ke Favorit" aria-label="Simpan ke Favorit"><i class="fa-regular fa-star"></i></button>
         </div>
         <p class="text-arabic">لاَ إِلَهَ إِلاَّ اللهُ وَحْدَهُ لاَ شَرِيْكَ لَهُ، لَهُ المُلْكُ وَلَهُ الْحَمْدُ يُحْيِيْ وَيُمِيْتُ وَهُوَ حَيٌّ لاَ يَمُوْتُ، بِيَدِهِ الْخَيْرُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيْر </p>
         <p class="text-latin">Lailahaillallah wahdahula syarikalah lahul mulku walahul hamdu yuhyi wayumitu wahuwa ala kulli syai-in qadir</p>
@@ -727,7 +756,7 @@
       <article class="card-doa">
         <div class="card-header">
           <span class="badge-count">Dibaca 33x</span>
-          <button class="btn-bookmark" title="Simpan ke Favorit">☆</button>
+          <button type="button" class="btn-bookmark" title="Simpan ke Favorit" aria-label="Simpan ke Favorit"><i class="fa-regular fa-star"></i></button>
         </div>
         <p class="text-arabic">سُبْحَانَ اللَّهِ</p>
         <p class="text-latin">Subhanallah</p>
@@ -741,7 +770,7 @@
       <article class="card-doa">
         <div class="card-header">
           <span class="badge-count">Dibaca 33x</span>
-          <button class="btn-bookmark" title="Simpan ke Favorit">☆</button>
+          <button type="button" class="btn-bookmark" title="Simpan ke Favorit" aria-label="Simpan ke Favorit"><i class="fa-regular fa-star"></i></button>
         </div>
         <p class="text-arabic">الْحَمْدُ لِلَّهِ</p>
         <p class="text-latin">Alhamdulillah</p>
@@ -755,7 +784,7 @@
       <article class="card-doa">
         <div class="card-header">
           <span class="badge-count">Dibaca 33x</span>
-          <button class="btn-bookmark" title="Simpan ke Favorit">☆</button>
+          <button type="button" class="btn-bookmark" title="Simpan ke Favorit" aria-label="Simpan ke Favorit"><i class="fa-regular fa-star"></i></button>
         </div>
         <p class="text-arabic">اللَّهُ أَكْبَرُ</p>
         <p class="text-latin">Allahu Akbar</p>
@@ -769,7 +798,7 @@
     <article class="card-doa">
       <div class="card-header">
         <span class="badge-count">Dibaca 1x</span>
-        <button class="btn-bookmark" title="Simpan ke Favorit">☆</button>
+        <button type="button" class="btn-bookmark" title="Simpan ke Favorit" aria-label="Simpan ke Favorit"><i class="fa-regular fa-star"></i></button>
       </div>
       <p class="text-arabic">لا إِلَهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرُ</p>
       <p class="text-latin">Lā ilāha illallah wahdahu lā sharīka lah, lahul-mulku wa lahul-ḥamdu wa huwa 'alā kulli shay'in qādir</p>
@@ -783,7 +812,7 @@
     <article class="card-doa">
       <div class="card-header">
         <span class="badge-count">Dibaca 1x</span>
-        <button class="btn-bookmark" title="Simpan ke Favorit">☆</button>
+        <button type="button" class="btn-bookmark" title="Simpan ke Favorit" aria-label="Simpan ke Favorit"><i class="fa-regular fa-star"></i></button>
       </div>
       <p class="text-arabic">َرَبِّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ - أَوْ تَجْمَعُ - عِبَادَكَ</p>
       <p class="text-latin">Rabbi qinī 'adzābaka yawma tab'atsu — aw tajma'u — 'ibādaka</p>
@@ -797,7 +826,7 @@
     <article class="card-doa">
       <div class="card-header">
         <span class="badge-count">Dibaca 1x</span>
-        <button class="btn-bookmark" title="Simpan ke Favorit">☆</button>
+        <button type="button" class="btn-bookmark" title="Simpan ke Favorit" aria-label="Simpan ke Favorit"><i class="fa-regular fa-star"></i></button>
       </div>
       <p class="text-arabic">اللهُمَّ اغْفِرْ لِي مَا قَدَّمْتُ وَمَا أَخَرْتُ، وَمَا أَسْرَرْتُ وَمَا أَعْلَنْتُ، وَمَا أَسْرَفْتُ، وَمَا أَنْتَ أَعْلَمُ بِهِ مِنِّي، أَنْتَ الْمُقَدِّمُ وَأَنْتَ الْمُؤَخِّرُ، لَا إِلَهَ إِلَّا أَنْتَ</p>
       <p class="text-latin">Allahummaghfir lii maa qaddamtu wa maa akhkhartu, wa maa asrartu wa maa a'lantu, wa maa asraftu wa maa anta a'lamu bihi minnii. Antal-Muqaddimu wa Antal-Mu'akhkhiru, laa ilaaha illaa Anta</p>
@@ -811,7 +840,7 @@
     <article class="card-doa">
       <div class="card-header">
         <span class="badge-count">Dibaca 1x</span>
-        <button class="btn-bookmark" title="Simpan ke Favorit">☆</button>
+        <button type="button" class="btn-bookmark" title="Simpan ke Favorit" aria-label="Simpan ke Favorit"><i class="fa-regular fa-star"></i></button>
       </div>
       <p class="text-arabic">اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ، وَشُكْرِكَ، وَحُسْنِ عِبَادَتِكَ</p>
       <p class="text-latin">Allāhumma a‘innī ‘alā dzikrika, wa syukrika, wa ḥusni ‘ibādatik</p>
@@ -825,7 +854,7 @@
     <article class="card-doa">
       <div class="card-header">
         <span class="badge-count">Dibaca 1x</span>
-        <button class="btn-bookmark" title="Simpan ke Favorit">☆</button>
+        <button type="button" class="btn-bookmark" title="Simpan ke Favorit" aria-label="Simpan ke Favorit"><i class="fa-regular fa-star"></i></button>
       </div>
       <p class="text-arabic">ٱللَّهُ لَآ إِلَـٰهَ إِلَّا هُوَ ٱلْحَىُّ ٱلْقَيُّومُ ۚ لَا تَأْخُذُهُۥ سِنَةٌۭ وَلَا نَوْمٌۭ ۚ لَّهُۥ مَا فِى ٱلسَّمَـٰوَٰتِ وَمَا فِى ٱلْأَرْضِ ۗ مَن ذَا ٱلَّذِى يَشْفَعُ عِندَهُۥٓ إِلَّا بِإِذْنِهِۦ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَىْءٍۢ مِّنْ عِلْمِهِۦٓ إِلَّا بِمَا شَآءَ ۚ وَسِعَ كُرْسِيُّهُ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضَ ۖ وَلَا يَـُٔودُهُۥ حِفْظُهُمَا ۚ وَهُوَ ٱلْعَلِىُّ ٱلْعَظِيمُ</p>
       <p class="text-latin">allâhu lâ ilâha illâ huwal-ḫayyul-qayyûm, lâ ta'khudzuhû sinatuw wa lâ na'ûm, lahû mâ fis-samâwâti wa mâ fil-ardl, man dzalladzî yasyfa'u 'indahû illâ bi'idznih, ya'lamu mâ baina aidîhim wa mâ khalfahum, wa lâ yuḫîthûna bisyai'im min 'ilmihî illâ bimâ syâ', wasi'a kursiyyuhus-samâwâti wal-ardl, wa lâ ya'ûduhû ḫifdhuhumâ, wa huwal-'aliyyul-'adhîm</p>
@@ -839,7 +868,7 @@
     <article class="card-doa">
         <div class="card-header">
           <span class="badge-count">Dibaca 1x</span>
-          <button class="btn-bookmark" title="Simpan ke Favorit">☆</button>
+          <button type="button" class="btn-bookmark" title="Simpan ke Favorit" aria-label="Simpan ke Favorit"><i class="fa-regular fa-star"></i></button>
         </div>
         <p class="text-arabic">قُلْ هُوَ اللَّهُ أَحَدٌ. اللَّهُ الصَّمَدُ. لَمْ يَلِدْ وَلَمْ يُولَدْ. وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ</p>
         <p class="text-latin">Qul Huwallahu Ahad. Allahush-Shomad. Lam yalid wa lam yulad. Wa lam yakul-lahu kufuwan Ahad</p>
@@ -853,7 +882,7 @@
       <article class="card-doa">
         <div class="card-header">
           <span class="badge-count">Dibaca 1x</span>
-          <button class="btn-bookmark" title="Simpan ke Favorit">☆</button>
+          <button type="button" class="btn-bookmark" title="Simpan ke Favorit" aria-label="Simpan ke Favorit"><i class="fa-regular fa-star"></i></button>
         </div>
         <p class="text-arabic">قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ. مِن شَرِّ مَا خَلَقَ. وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ. وَمِن شَرِّ ٱلنَّفَّـٰثَـٰتِ فِى ٱلْعُقَدِ. وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ</p>
         <p class="text-latin">Qul a'udzu bi rabbil-falaq. Min syarri ma khalaq. Wa min syarri ghaasiqin idza waqab. Wa min syarrin-naffaa-thaati fil 'uqad. Wa min syarri haasidin idza hasad</p>
@@ -867,7 +896,7 @@
       <article class="card-doa">
         <div class="card-header">
           <span class="badge-count">Dibaca 1x</span>
-          <button class="btn-bookmark" title="Simpan ke Favorit">☆</button>
+          <button type="button" class="btn-bookmark" title="Simpan ke Favorit" aria-label="Simpan ke Favorit"><i class="fa-regular fa-star"></i></button>
         </div>
         <p class="text-arabic">قُلْ أَعُوذُ بِرَبِّ النَّاسِ. مَلِكِ النَّاسِ. إِلَٰهِ النَّاسِ. مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ. الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ. مِنَ الْجِنَّةِ وَالنَّاسِ</p>
         <p class="text-latin">Qul a'udzu bi rabbin-nās. Mālikin-nās. Ilāhin-nās. Min syarri l-waswās il-khannās. Alladhī yuwass wisufī ṣudūrin-nās. Minal-jinnati wan-nās</p>
@@ -882,28 +911,13 @@
 
   </main>
 
-  <!-- SCRIPT UNTUK FILTER KELOMPOK WAKTU -->
-  <script>
-    function filterGroup(groupId, titleText, subtitleText) {
-      // Sembunyikan semua kelompok dzikir
-      document.querySelectorAll('.dzikir-group').forEach(group => {
-        group.style.display = 'none';
-      });
+  <!-- Tombol Kembali ke Atas -->
+  <button type="button" class="btn-back-top" id="btnBackToTop" aria-label="Kembali ke atas" title="Kembali ke atas">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
 
-      // Nonaktifkan semua tombol filter
-      document.querySelectorAll('.btn-filter').forEach(btn => {
-        btn.classList.remove('active');
-      });
-
-      // Tampilkan kelompok yang dipilih
-      document.getElementById('group-' + groupId).style.display = 'block';
-
-      // Aktifkan tombol yang diklik & ubah header teks
-      event.currentTarget.classList.add('active');
-      document.getElementById('header-title').innerText = titleText;
-      document.getElementById('header-subtitle').innerText = subtitleText;
-    }
-  </script>
+  <!-- Wadah Notifikasi Toast -->
+  <div class="toast-notif" id="toastNotif" role="status" aria-live="polite"></div>
 
   <!-- footer -->
   <footer class="footer">

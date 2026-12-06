@@ -9,6 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
   
   <!-- File CSS Eksternal -->
   <link rel="stylesheet" href="css/favorit.css">
@@ -21,13 +23,14 @@
     <p>Kumpulan doa dan dzikir yang kamu simpan</p>
   </header>
 
-
   <main class="container">
-    <a href="index.html" class="btn-back-link">← Kembali</a>
+    <a href="index.html" class="btn-back-link">
+      <i class="fa-solid fa-arrow-left"></i> Kembali
+    </a>
 
     <div class="section-header">
       <span class="section-title">Daftar Tersimpan</span>
-      <span class="badge-count" id="favorite-count" style="display: none;">0 Doa</span>
+      <span class="badge-count" id="favorite-count" style="display: none;">0 Tersimpan</span>
     </div>
 
     <!-- WADAH KARTU FAVORIT (diisi otomatis dari localStorage) -->
@@ -35,13 +38,19 @@
 
     <!-- TAMPILAN JIKA FAVORIT KOSONG -->
     <div id="empty-state" class="empty-state" style="display: none;">
-      <div class="empty-state-icon">☆</div>
+      <div class="empty-state-icon">
+        <i class="fa-regular fa-star"></i>
+      </div>
       <h3>Belum Ada Favorit</h3>
-      <p>Tekan tanda bintang ☆ pada halaman Daftar Doa untuk menyimpan doa ke sini!</p>
-      <a href="daftar_doa.html" class="btn-cari-doa">Lihat Daftar Doa</a>
+      <p>Tekan ikon bintang <i class="fa-regular fa-star"></i> pada halaman Daftar Doa atau Dzikir untuk menyimpan bacaan ke sini!</p>
+      <a href="daftar_doa.html" class="btn-cari-doa">
+        <i class="fa-solid fa-book-open"></i> Lihat Daftar Doa
+      </a>
     </div>
-
   </main>
+
+  <!-- Wadah Notifikasi Toast -->
+  <div class="toast-notif" id="toastNotif" role="status" aria-live="polite"></div>
 
   <!-- footer -->
   <footer class="footer">

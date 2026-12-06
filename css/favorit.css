@@ -35,9 +35,6 @@ body {
   color: #FFFFFF;
   padding: 20px 16px;
   text-align: center;
-  position: sticky;
-  top: 0;
-  z-index: 100;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
@@ -55,7 +52,7 @@ body {
 /* CONTAINER */
 .container {
   width: 100%;
-  max-width: 600px;
+  max-width: 650px;
   margin: 0 auto;
   padding: 16px;
 }
@@ -68,16 +65,23 @@ main.container {
 .btn-back-link {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   color: var(--primary-emerald);
   text-decoration: none;
   font-weight: 600;
   font-size: 0.9rem;
+  padding: 6px 12px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
   margin-bottom: 16px;
+  transition: all 0.2s ease;
 }
 
 .btn-back-link:hover {
-  text-decoration: underline;
+  background-color: var(--primary-emerald);
+  border-color: var(--primary-emerald);
+  color: #FFFFFF;
 }
 
 /* HEADER SECTION (Judul & Badge) */
@@ -94,40 +98,6 @@ main.container {
   font-weight: 700;
 }
 
-/* FILTER KATEGORI (Pagi, Petang, Sholat) */
-.category-filter {
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  padding-bottom: 8px;
-  margin-bottom: 16px;
-  scrollbar-width: none;
-}
-
-.category-filter::-webkit-scrollbar {
-  display: none;
-}
-
-.btn-filter {
-  background-color: var(--bg-card);
-  color: var(--text-muted);
-  border: 1px solid var(--border-color);
-  padding: 8px 16px;
-  border-radius: 20px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: all 0.2s ease;
-}
-
-.btn-filter.active {
-  background-color: var(--primary-emerald);
-  color: #FFFFFF;
-  border-color: var(--primary-emerald);
-  box-shadow: var(--shadow-sm);
-}
-
 /* KARTU DOA DENGAN SISTEM DROPDOWN (<details>) */
 details.card-doa {
   background-color: var(--bg-card);
@@ -138,12 +108,25 @@ details.card-doa {
   box-shadow: var(--shadow-sm);
   cursor: pointer;
   user-select: none;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  scroll-margin-top: 24px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
 }
 
 details.card-doa:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow-md);
+}
+
+details.card-doa[open] {
+  border-color: var(--primary-emerald);
+  box-shadow: var(--shadow-md);
+}
+
+/* Efek highlight sementara saat dibuka dari link detail di index.html */
+details.card-doa.highlight-target {
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.25), var(--shadow-md);
+  background-color: #FFFDF5;
 }
 
 /* Hilangkan panah default browser */
@@ -155,6 +138,7 @@ details.card-doa summary::-webkit-details-marker {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
   list-style: none;
 }
 
@@ -162,33 +146,44 @@ details.card-doa summary::-webkit-details-marker {
   display: flex;
   align-items: center;
   gap: 10px;
+  min-width: 0;
+  flex: 1;
 }
 
 .header-right {
   display: flex;
   align-items: center;
   gap: 12px;
+  flex-shrink: 0;
 }
 
 .badge-count {
   background-color: var(--secondary-mint);
   color: var(--primary-emerald);
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   font-weight: 600;
   padding: 4px 10px;
   border-radius: 20px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.badge-dzikir {
+  background-color: #FEF3C7;
+  color: #92400E;
 }
 
 .dropdown-title {
-  font-size: 0.95rem;
+  font-size: 0.96rem;
   color: var(--text-primary);
   font-weight: 700;
+  line-height: 1.4;
 }
 
 .dropdown-icon {
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   color: var(--text-muted);
-  transition: transform 0.3s ease;
+  transition: transform 0.25s ease, color 0.2s ease;
 }
 
 /* Putar panah saat dropdown dibuka */
@@ -202,7 +197,7 @@ details[open] .dropdown-icon {
   background: none;
   border: none;
   cursor: pointer;
-  font-size: 1.35rem;
+  font-size: 1.2rem;
   line-height: 1;
   padding: 4px;
   color: #94A3B8;
@@ -210,7 +205,7 @@ details[open] .dropdown-icon {
 }
 
 .btn-star:hover {
-  transform: scale(1.2);
+  transform: scale(1.18);
 }
 
 .btn-star.active {
@@ -223,16 +218,36 @@ details[open] .dropdown-icon {
   padding-top: 16px;
   border-top: 1px dashed var(--border-color);
   cursor: default;
+  user-select: text;
+}
+
+.arabic-box {
+  background-color: var(--bg-main);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 12px;
+  text-align: right;
 }
 
 .text-arabic {
   font-family: 'Amiri', 'Scheherazade New', serif;
-  font-size: 1.75rem;
+  font-size: 1.7rem;
   line-height: 2.3;
   text-align: right;
   color: var(--text-primary);
-  margin-bottom: 12px;
   direction: rtl;
+}
+
+body.arab-kecil .text-arabic {
+  font-size: 1.35rem;
+}
+
+body.arab-sedang .text-arabic {
+  font-size: 1.7rem;
+}
+
+body.arab-besar .text-arabic {
+  font-size: 2.05rem;
 }
 
 .text-latin {
@@ -240,20 +255,51 @@ details[open] .dropdown-icon {
   color: var(--primary-emerald);
   font-style: italic;
   margin-bottom: 8px;
+  line-height: 1.6;
 }
 
 .text-terjemahan {
   font-size: 0.9rem;
   color: var(--text-primary);
   margin-bottom: 12px;
+  line-height: 1.6;
+}
+
+.dropdown-footer-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  border-top: 1px solid var(--border-color);
+  padding-top: 10px;
+  margin-top: 8px;
 }
 
 .text-riwayat {
-  font-size: 0.75rem;
+  font-size: 0.78rem;
   color: var(--text-muted);
-  border-top: 1px solid var(--border-color);
-  padding-top: 8px;
-  margin-top: 8px;
+}
+
+.btn-copy-fav {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-card);
+  color: var(--primary-emerald);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-copy-fav:hover {
+  background-color: var(--primary-emerald);
+  border-color: var(--primary-emerald);
+  color: #FFFFFF;
 }
 
 /* TAMPILAN KOSONG (EMPTY STATE) */
@@ -267,7 +313,8 @@ details[open] .dropdown-icon {
 }
 
 .empty-state-icon {
-  font-size: 3rem;
+  font-size: 2.8rem;
+  color: var(--accent-gold);
   margin-bottom: 12px;
 }
 
@@ -283,7 +330,9 @@ details[open] .dropdown-icon {
 }
 
 .btn-cari-doa {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   margin-top: 16px;
   padding: 10px 20px;
   background-color: var(--primary-emerald);
@@ -299,42 +348,33 @@ details[open] .dropdown-icon {
   opacity: 0.9;
 }
 
-/* BOTTOM NAVIGATION */
-.bottom-nav {
+/* NOTIFIKASI TOAST */
+.toast-notif {
   position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  background-color: var(--bg-card);
-  border-top: 1px solid var(--border-color);
-  display: flex;
-  justify-content: space-around;
-  padding: 10px 0;
-  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
-  z-index: 1000;
-}
-
-.nav-item {
-  display: flex;
-  flex-direction: column;
+  bottom: 24px;
+  left: 50%;
+  transform: translate(-50%, 16px);
+  background-color: var(--primary-emerald);
+  color: #FFFFFF;
+  padding: 11px 18px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: inline-flex;
   align-items: center;
-  background: none;
-  border: none;
-  color: var(--text-muted);
-  font-size: 0.75rem;
-  cursor: pointer;
-  text-decoration: none;
-  transition: color 0.2s ease;
+  gap: 8px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  z-index: 3000;
+  max-width: calc(100% - 32px);
 }
 
-.nav-item.active {
-  color: var(--primary-emerald);
-  font-weight: 700;
-}
-
-.nav-icon {
-  font-size: 1.25rem;
-  margin-bottom: 2px;
+.toast-notif.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
 }
 
 /* ================= FOOTER ================= */
@@ -370,4 +410,56 @@ details[open] .dropdown-icon {
 .footer-copy {
   font-size: 0.78rem;
   color: #888888;
+}
+
+/* ================= RESPONSIVE HP KECIL ================= */
+@media (max-width: 480px) {
+  details.card-doa {
+    padding: 15px 16px;
+  }
+
+  .dropdown-header {
+    align-items: flex-start;
+  }
+
+  .header-left {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .header-right {
+    gap: 8px;
+    padding-top: 2px;
+  }
+
+  .arabic-box {
+    padding: 14px;
+  }
+
+  .text-arabic {
+    font-size: 1.45rem;
+  }
+
+  body.arab-kecil .text-arabic {
+    font-size: 1.25rem;
+  }
+
+  body.arab-sedang .text-arabic {
+    font-size: 1.45rem;
+  }
+
+  body.arab-besar .text-arabic {
+    font-size: 1.8rem;
+  }
+
+  .dropdown-footer-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .btn-copy-fav {
+    width: 100%;
+    justify-content: center;
+  }
 }

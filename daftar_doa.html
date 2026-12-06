@@ -9,6 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
   
   <!-- File CSS Eksternal -->
   <link rel="stylesheet" href="css/daftar_doa.css">
@@ -22,11 +24,24 @@
   </header>
 
   <main class="container">
-    <!-- Tombol Kembali ke Beranda -->
-    <a href="index.html" class="btn-back-link">← Kembali</a>
+    <!-- Bar Atas: Tombol Kembali & Pengatur Ukuran Huruf Arab -->
+    <div class="top-action-bar">
+      <a href="index.html" class="btn-back-link">
+        <i class="fa-solid fa-arrow-left"></i> Kembali
+      </a>
+      <div class="font-control-wrap">
+        <span class="font-control-label"><i class="fa-solid fa-text-height"></i> Arab:</span>
+        <div class="font-size-group">
+          <button type="button" class="btn-font-size" data-size="kecil" onclick="ubahUkuranArab('kecil')" title="Perkecil Teks Arab">A-</button>
+          <button type="button" class="btn-font-size" data-size="sedang" onclick="ubahUkuranArab('sedang')" title="Ukuran Standar">A</button>
+          <button type="button" class="btn-font-size" data-size="besar" onclick="ubahUkuranArab('besar')" title="Perbesar Teks Arab">A+</button>
+        </div>
+      </div>
+    </div>
 
-    <!-- Pencarian Doa -->
+    <!-- Pencarian Doa dengan Ikon & Tombol Hapus -->
     <div class="search-wrapper">
+      <i class="fa-solid fa-magnifying-glass search-icon"></i>
       <input
         type="text"
         id="searchInput"
@@ -34,6 +49,9 @@
         placeholder="Cari doa (judul, latin, atau arti)..."
         autocomplete="off"
       >
+      <button type="button" id="btnClearSearch" class="btn-clear-search" aria-label="Hapus pencarian" title="Hapus pencarian">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
     </div>
 
     <!-- Bagian Utama: Daftar Doa -->
@@ -49,9 +67,63 @@
       </div>
 
       <!-- Pagination -->
-      <div class="pagination-wrapper" id="paginationContainer"></div>
+      <div class="pagination-area">
+        <div class="pagination-wrapper" id="paginationContainer"></div>
+        <p class="pagination-info" id="paginationInfo"></p>
+      </div>
     </div>
   </main>
+
+  <!-- Popup Modal Baca Doa -->
+  <div class="modal-overlay" id="doaModal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalDoaTitle">
+      <div class="modal-header">
+        <div class="modal-header-text">
+          <span class="modal-source" id="modalDoaSource"></span>
+          <h3 class="modal-title" id="modalDoaTitle">Judul Doa</h3>
+        </div>
+        <button type="button" class="modal-close" id="btnCloseModal" aria-label="Tutup">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="modal-toolbar">
+        <span class="toolbar-label"><i class="fa-solid fa-text-height"></i> Ukuran Arab:</span>
+        <div class="font-size-group">
+          <button type="button" class="btn-font-size" data-size="kecil" onclick="ubahUkuranArab('kecil')">A-</button>
+          <button type="button" class="btn-font-size" data-size="sedang" onclick="ubahUkuranArab('sedang')">A</button>
+          <button type="button" class="btn-font-size" data-size="besar" onclick="ubahUkuranArab('besar')">A+</button>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-arabic-box">
+          <p class="modal-arabic" id="modalDoaArabic"></p>
+        </div>
+        <p class="modal-latin" id="modalDoaLatin"></p>
+        <div class="modal-meaning">
+          <span class="label">Arti:</span> <span id="modalDoaMeaning"></span>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-modal-action btn-modal-copy" id="btnModalCopy">
+          <i class="fa-regular fa-copy"></i> Salin Doa
+        </button>
+        <button type="button" class="btn-modal-action btn-modal-fav" id="btnModalFav">
+          <i class="fa-regular fa-star"></i> Simpan Favorit
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tombol Kembali ke Atas -->
+  <button type="button" class="btn-back-top" id="btnBackToTop" aria-label="Kembali ke atas" title="Kembali ke atas">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <!-- Wadah Notifikasi Toast -->
+  <div class="toast-notif" id="toastNotif" role="status" aria-live="polite"></div>
 
   <!-- FOOTER -->
   <footer class="footer">

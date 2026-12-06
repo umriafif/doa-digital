@@ -1,3 +1,25 @@
+// ==================== NOTIFIKASI TOAST ====================
+
+let toastTimer = null;
+
+function tampilkanToast(pesan, tipe) {
+  const toastEl = document.getElementById('toastNotif');
+  if (!toastEl) return;
+
+  const ikon = tipe === 'peringatan'
+    ? '<i class="fa-solid fa-triangle-exclamation"></i>'
+    : '<i class="fa-solid fa-circle-check"></i>';
+
+  toastEl.className = 'toast-notif show' + (tipe === 'peringatan' ? ' peringatan' : '');
+  toastEl.innerHTML = `${ikon} <span>${pesan}</span>`;
+
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () {
+    toastEl.classList.remove('show');
+  }, 3000);
+}
+
+
 // ==================== JADWAL SHOLAT LENGKAP (API EQURAN.ID) ====================
 
 // Data cadangan jika API tidak terhubung / offline
@@ -22,14 +44,14 @@ const MONTH_NAMES = [
 let selectedProvinsi = localStorage.getItem('selectedProvinsi') || 'DKI Jakarta';
 let selectedKabKota = localStorage.getItem('selectedKabKota') || 'Kota Adm. Jakarta Pusat';
 
-// Variabel untuk menampung waktu sholat hari ini di memori
+// Menyimpan waktu sholat hari ini dan penanda render terakhir
 let currentPrayerTimes = null;
+let lastRenderedKey = '';
 
-// Fungsi untuk memperbarui jam dan tanggal lokal real-time
+// Memperbarui jam dan tanggal lokal real-time
 function updateClock() {
   const now = new Date();
 
-  // Jam lokal
   const hours = String(now.getHours()).padStart(2, '0');
   const minutes = String(now.getMinutes()).padStart(2, '0');
   const seconds = String(now.getSeconds()).padStart(2, '0');
@@ -38,7 +60,6 @@ function updateClock() {
     clockEl.textContent = `${hours}:${minutes}:${seconds} WIB`;
   }
 
-  // Tanggal
   const dayName = DAY_NAMES[now.getDay()];
   const dateNum = now.getDate();
   const monthName = MONTH_NAMES[now.getMonth()];
@@ -49,15 +70,14 @@ function updateClock() {
   }
 }
 
-// Fungsi untuk memperbarui countdown dan 8 kartu jadwal sholat
-function updateCountdownAndCards() {
+// Memperbarui countdown dan 8 kartu jadwal sholat
+function updateCountdownAndCards(paksaRenderKartu) {
   if (!currentPrayerTimes) return;
 
   const now = new Date();
   const nowMinutes = now.getHours() * 60 + now.getMinutes();
   const nowSeconds = now.getSeconds();
 
-  // 5 Waktu Sholat Fardhu untuk perhitungan hitung mundur
   const fardhuPrayers = [
     { name: 'Subuh', time: currentPrayerTimes.subuh },
     { name: 'Dzuhur', time: currentPrayerTimes.dzuhur },
@@ -69,8 +89,11 @@ function updateCountdownAndCards() {
   let nextPrayer = null;
   let nextPrayerMinutes = 0;
 
-  for (let p of fardhuPrayers) {
-    const [h, m] = p.time.split(':').map(Number);
+  for (let i = 0; i < fardhuPrayers.length; i++) {
+    const p = fardhuPrayers[i];
+    const bagianWaktu = p.time.split(':');
+    const h = Number(bagianWaktu[0]);
+    const m = Number(bagianWaktu[1]);
     const pMinutes = h * 60 + m;
     if (pMinutes > nowMinutes || (pMinutes === nowMinutes && nowSeconds === 0)) {
       nextPrayer = p;
@@ -82,12 +105,11 @@ function updateCountdownAndCards() {
   let isTomorrow = false;
   if (!nextPrayer) {
     nextPrayer = fardhuPrayers[0]; // Subuh esok hari
-    const [h, m] = nextPrayer.time.split(':').map(Number);
-    nextPrayerMinutes = h * 60 + m;
+    const bagianWaktu = nextPrayer.time.split(':');
+    nextPrayerMinutes = Number(bagianWaktu[0]) * 60 + Number(bagianWaktu[1]);
     isTomorrow = true;
   }
 
-  // Hitung sisa waktu countdown
   let totalRemainingSeconds = 0;
   if (isTomorrow) {
     const remainingToday = (24 * 60 - nowMinutes) * 60 - nowSeconds;
@@ -102,7 +124,6 @@ function updateCountdownAndCards() {
   const cdMinutes = String(Math.floor((totalRemainingSeconds % 3600) / 60)).padStart(2, '0');
   const cdSecs = String(totalRemainingSeconds % 60).padStart(2, '0');
 
-  // Update elemen DOM Countdown
   const nextNameEl = document.getElementById('nextPrayerName');
   const nextTimeEl = document.getElementById('nextPrayerTime');
   const countdownEl = document.getElementById('countdownDisplay');
@@ -111,9 +132,13 @@ function updateCountdownAndCards() {
   if (nextTimeEl) nextTimeEl.textContent = `${nextPrayer.time} WIB`;
   if (countdownEl) countdownEl.textContent = `${cdHours}:${cdMinutes}:${cdSecs}`;
 
-  // Render 8 Kartu Rincian Waktu Sholat Hari Ini
+  // Render ulang 8 kartu hanya jika jadwal baru masuk atau sholat berikutnya berubah
+  const renderKey = `${selectedKabKota}|${nextPrayer.name}|${currentPrayerTimes.subuh}`;
   const scheduleGrid = document.getElementById('scheduleGrid');
-  if (scheduleGrid) {
+
+  if (scheduleGrid && (paksaRenderKartu || renderKey !== lastRenderedKey)) {
+    lastRenderedKey = renderKey;
+
     const allPrayers = [
       { name: 'Imsak', time: currentPrayerTimes.imsak },
       { name: 'Subuh', time: currentPrayerTimes.subuh },
@@ -125,7 +150,7 @@ function updateCountdownAndCards() {
       { name: 'Isya', time: currentPrayerTimes.isya }
     ];
 
-    scheduleGrid.innerHTML = allPrayers.map(p => {
+    scheduleGrid.innerHTML = allPrayers.map(function (p) {
       const isNext = (p.name === nextPrayer.name);
       return `
         <div class="card schedule-card ${isNext ? 'active-card' : ''}">
@@ -153,7 +178,7 @@ async function fetchProvinsi() {
     const provinsiList = Array.isArray(result) ? result : (result.data || []);
 
     provSelect.innerHTML = '';
-    provinsiList.forEach(prov => {
+    provinsiList.forEach(function (prov) {
       const opt = document.createElement('option');
       opt.value = prov;
       opt.textContent = prov;
@@ -179,12 +204,11 @@ async function fetchProvinsi() {
     provSelect.value = selectedProvinsi;
   }
 
-  // Lanjutkan mengambil daftar kab/kota untuk provinsi ini
-  await fetchKabKota(provSelect.value);
+  await fetchKabKota(provSelect.value, false);
 }
 
 // 2. Ambil daftar Kab/Kota berdasarkan Provinsi
-async function fetchKabKota(provinsiName) {
+async function fetchKabKota(provinsiName, isUserChange) {
   const kabSelect = document.getElementById('kabkotaSelect');
   if (!kabSelect) return;
 
@@ -201,7 +225,7 @@ async function fetchKabKota(provinsiName) {
     const kabList = Array.isArray(result) ? result : (result.data || []);
 
     kabSelect.innerHTML = '';
-    kabList.forEach(kab => {
+    kabList.forEach(function (kab) {
       const opt = document.createElement('option');
       opt.value = kab;
       opt.textContent = kab;
@@ -223,21 +247,35 @@ async function fetchKabKota(provinsiName) {
     kabSelect.disabled = false;
   }
 
-  // Ambil jadwal sholat untuk kab/kota ini
-  await fetchJadwalSholat(provinsiName, kabSelect.value);
+  await fetchJadwalSholat(provinsiName, kabSelect.value, isUserChange);
 }
 
-// 3. Ambil jadwal sholat untuk kota terpilih (1 kali saat render / ganti kota)
-async function fetchJadwalSholat(provinsiName, kabkotaName) {
+// 3. Ambil jadwal sholat untuk kota terpilih
+async function fetchJadwalSholat(provinsiName, kabkotaName, isUserChange) {
   const nextTimeEl = document.getElementById('nextPrayerTime');
+  const countdownCard = document.getElementById('countdownCard');
+  const scheduleGrid = document.getElementById('scheduleGrid');
+
   if (nextTimeEl && !currentPrayerTimes) {
     nextTimeEl.textContent = 'Memuat...';
+  }
+
+  if (isUserChange) {
+    if (countdownCard) {
+      countdownCard.classList.add('is-loading');
+      countdownCard.classList.remove('is-updated');
+    }
+    if (scheduleGrid) {
+      scheduleGrid.classList.add('is-loading');
+      scheduleGrid.classList.remove('is-updated');
+    }
   }
 
   const now = new Date();
   const bulan = now.getMonth() + 1;
   const tahun = now.getFullYear();
   const tanggalHariIni = now.getDate();
+  let berhasilDariApi = false;
 
   try {
     const response = await fetch('https://equran.id/api/v2/shalat', {
@@ -253,7 +291,9 @@ async function fetchJadwalSholat(provinsiName, kabkotaName) {
     const result = await response.json();
     const listJadwal = (result.data && result.data.jadwal) ? result.data.jadwal : (result.jadwal || []);
 
-    const todayData = listJadwal.find(item => Number(item.tanggal) === tanggalHariIni) || listJadwal[0];
+    const todayData = listJadwal.find(function (item) {
+      return Number(item.tanggal) === tanggalHariIni;
+    }) || listJadwal[0];
 
     if (todayData) {
       currentPrayerTimes = {
@@ -266,6 +306,7 @@ async function fetchJadwalSholat(provinsiName, kabkotaName) {
         maghrib: todayData.maghrib,
         isya: todayData.isya
       };
+      berhasilDariApi = true;
     } else {
       currentPrayerTimes = FALLBACK_PRAYER_TIMES;
     }
@@ -274,7 +315,26 @@ async function fetchJadwalSholat(provinsiName, kabkotaName) {
     currentPrayerTimes = FALLBACK_PRAYER_TIMES;
   }
 
-  updateCountdownAndCards();
+  updateCountdownAndCards(true);
+
+  if (isUserChange) {
+    if (countdownCard) {
+      countdownCard.classList.remove('is-loading');
+      void countdownCard.offsetWidth;
+      countdownCard.classList.add('is-updated');
+    }
+    if (scheduleGrid) {
+      scheduleGrid.classList.remove('is-loading');
+      void scheduleGrid.offsetWidth;
+      scheduleGrid.classList.add('is-updated');
+    }
+
+    if (berhasilDariApi) {
+      tampilkanToast(`Jadwal sholat diperbarui: ${kabkotaName}, ${provinsiName}`, 'sukses');
+    } else {
+      tampilkanToast('Gagal memuat data terbaru, menampilkan jadwal cadangan', 'peringatan');
+    }
+  }
 }
 
 // Inisialisasi halaman jadwal sholat
@@ -283,32 +343,29 @@ function initJadwalPage() {
   const kabSelect = document.getElementById('kabkotaSelect');
 
   if (provSelect) {
-    provSelect.addEventListener('change', (e) => {
+    provSelect.addEventListener('change', function (e) {
       selectedProvinsi = e.target.value;
       localStorage.setItem('selectedProvinsi', selectedProvinsi);
-      fetchKabKota(selectedProvinsi);
+      fetchKabKota(selectedProvinsi, true);
     });
   }
 
   if (kabSelect) {
-    kabSelect.addEventListener('change', (e) => {
+    kabSelect.addEventListener('change', function (e) {
       selectedKabKota = e.target.value;
       localStorage.setItem('selectedKabKota', selectedKabKota);
-      fetchJadwalSholat(selectedProvinsi, selectedKabKota);
+      fetchJadwalSholat(selectedProvinsi, selectedKabKota, true);
     });
   }
 
-  // Update jam dan countdown setiap detik
   updateClock();
-  updateCountdownAndCards();
-  setInterval(() => {
+  updateCountdownAndCards(false);
+  setInterval(function () {
     updateClock();
-    updateCountdownAndCards();
+    updateCountdownAndCards(false);
   }, 1000);
 
-  // Ambil data wilayah dari API saat pertama kali dibuka
   fetchProvinsi();
 }
 
-// Jalankan setelah DOM siap
 document.addEventListener('DOMContentLoaded', initJadwalPage);

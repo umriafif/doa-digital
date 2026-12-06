@@ -9,38 +9,51 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
   
   <link rel="stylesheet" href="css/jadwal.css">
 </head>
 <body>
 
-  <!-- navbar -->
-  <header class="navbar">
-    <div class="container nav-container-back">
-      <a href="index.html" class="btn-back">&larr; Ke Beranda</a>
-    </div>
+  <!-- HEADER UTAMA -->
+  <header class="header">
+    <h1>Jadwal Sholat</h1>
+    <p>Jadwal waktu sholat &amp; imsakiyah harian sesuai wilayah</p>
   </header>
 
   <main class="container">
+    <!-- Tombol Kembali -->
+    <a href="index.html" class="btn-back-link">
+      <i class="fa-solid fa-arrow-left"></i> Kembali
+    </a>
 
     <!-- pilih wilayah -->
     <section class="card region-card">
       <div class="region-left">
-        <h2 class="region-title">Wilayah</h2>
+        <h2 class="region-title">
+          <i class="fa-solid fa-location-dot"></i> Wilayah
+        </h2>
         <p class="region-desc" id="currentDateDisplay">Memuat tanggal...</p>
       </div>
 
       <div class="region-right">
-        <select class="region-select" id="provinsiSelect" aria-label="Pilih Provinsi">
-          <option value="">Memuat provinsi...</option>
-        </select>
-        <select class="region-select" id="kabkotaSelect" aria-label="Pilih Kab/Kota">
-          <option value="">Pilih kab/kota...</option>
-        </select>
+        <div class="select-wrap">
+          <select class="region-select" id="provinsiSelect" aria-label="Pilih Provinsi">
+            <option value="">Memuat provinsi...</option>
+          </select>
+          <i class="fa-solid fa-chevron-down select-arrow"></i>
+        </div>
+        <div class="select-wrap">
+          <select class="region-select" id="kabkotaSelect" aria-label="Pilih Kab/Kota">
+            <option value="">Pilih kab/kota...</option>
+          </select>
+          <i class="fa-solid fa-chevron-down select-arrow"></i>
+        </div>
       </div>
     </section>
 
-    <section class="countdown-card">
+    <section class="countdown-card" id="countdownCard">
       <div class="countdown-main">
         <div class="countdown-left">
           <span class="countdown-status-label">Sedang Berjalan Menuju:</span>
@@ -69,6 +82,9 @@
     </section>
 
   </main>
+
+  <!-- Wadah Notifikasi Toast -->
+  <div class="toast-notif" id="toastNotif" role="status" aria-live="polite"></div>
 
   <!-- footer -->
   <footer class="footer">

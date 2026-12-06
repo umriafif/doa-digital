@@ -33,21 +33,21 @@ body {
 .header {
   background: linear-gradient(135deg, var(--primary-emerald), var(--primary-dark));
   color: #FFFFFF;
-  padding: 30px 20px;
+  padding: 24px 20px;
   text-align: center;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
-  margin-bottom: 24px;
+  margin-bottom: 18px;
 }
 
 .header h1 {
-  font-size: 1.5rem;
+  font-size: 1.4rem;
   font-weight: 700;
-  letter-spacing: 0.5px;
-  margin-bottom: 6px;
+  letter-spacing: 0.3px;
+  margin-bottom: 4px;
 }
 
 .header p {
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   opacity: 0.9;
 }
 
@@ -63,13 +63,114 @@ main.container {
   flex: 1;
 }
 
+/* BAR ATAS: TOMBOL KEMBALI, UKURAN ARAB & RESET */
+.top-action-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.btn-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--primary-emerald);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 6px 12px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.btn-back-link:hover {
+  background-color: var(--primary-emerald);
+  border-color: var(--primary-emerald);
+  color: #FFFFFF;
+}
+
+.top-controls-right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.font-control-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.font-control-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.font-size-group {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.btn-font-size {
+  min-width: 30px;
+  height: 30px;
+  padding: 0 7px;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-font-size.active,
+.btn-font-size:hover {
+  background-color: var(--primary-emerald);
+  border-color: var(--primary-emerald);
+  color: #FFFFFF;
+}
+
+.btn-reset-dzikir {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 11px;
+  border-radius: 6px;
+  border: 1px solid #FECACA;
+  background-color: #FEF2F2;
+  color: #B91C1C;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-reset-dzikir:hover {
+  background-color: #B91C1C;
+  border-color: #B91C1C;
+  color: #FFFFFF;
+}
+
 /* TOMBOL FILTER KATEGORI (PILL TABS) */
 .category-filter {
   display: flex;
   gap: 10px;
   overflow-x: auto;
   padding-bottom: 12px;
-  margin-bottom: 24px;
+  margin-bottom: 20px;
   scrollbar-width: none;
 }
 
@@ -78,12 +179,15 @@ main.container {
 }
 
 .btn-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   background-color: var(--bg-card);
   color: var(--text-muted);
   border: 1px solid var(--border-color);
   padding: 10px 18px;
   border-radius: 25px;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
@@ -133,8 +237,8 @@ main.container {
 .card-doa {
   background-color: var(--bg-card);
   border-radius: 16px;
-  padding: 24px;
-  margin-bottom: 20px;
+  padding: 22px;
+  margin-bottom: 18px;
   border: 1px solid var(--border-color);
   box-shadow: var(--shadow-sm);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -149,7 +253,7 @@ main.container {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
 .card-doa .card-header .badge-count {
@@ -161,14 +265,17 @@ main.container {
 .btn-bookmark {
   background: none;
   border: none;
-  color: var(--text-muted);
+  color: #94A3B8;
   cursor: pointer;
-  font-size: 1.3rem;
+  font-size: 1.25rem;
+  padding: 4px;
+  line-height: 1;
   transition: transform 0.2s ease, color 0.2s ease;
 }
 
 .btn-bookmark:hover {
   transform: scale(1.15);
+  color: var(--accent-gold);
 }
 
 .btn-bookmark.active {
@@ -178,13 +285,27 @@ main.container {
 /* TIPOGRAFI TEKS BACAAN */
 .text-arabic {
   font-family: 'Amiri', serif;
-  font-size: 1.85rem;
-  line-height: 2.4;
+  font-size: 1.8rem;
+  line-height: 2.35;
   text-align: right;
   color: var(--text-primary);
   margin-bottom: 14px;
   direction: rtl;
   font-weight: 700;
+  transition: font-size 0.2s ease;
+}
+
+/* Variasi ukuran teks Arab (tersimpan di localStorage) */
+body.arab-kecil .text-arabic {
+  font-size: 1.4rem;
+}
+
+body.arab-sedang .text-arabic {
+  font-size: 1.8rem;
+}
+
+body.arab-besar .text-arabic {
+  font-size: 2.2rem;
 }
 
 .text-latin {
@@ -205,17 +326,43 @@ main.container {
   font-size: 0.78rem;
   color: var(--text-muted);
   border-top: 1px dashed var(--border-color);
-  padding-top: 12px;
-  margin-bottom: 16px;
+  padding-top: 10px;
+  margin-bottom: 14px;
 }
 
-/* TOMBOL AKSI / COUNTER */
+/* TOMBOL AKSI / COUNTER & SALIN */
 .counter-action {
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.btn-copy-dzikir {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-card);
+  color: var(--primary-emerald);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-copy-dzikir:hover {
+  background-color: var(--secondary-mint);
+  border-color: var(--primary-emerald);
 }
 
 .btn-counter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   background-color: var(--primary-emerald);
   color: #FFFFFF;
   border: none;
@@ -236,6 +383,15 @@ main.container {
   transform: scale(0.97);
 }
 
+.btn-counter.done {
+  background-color: #10B981;
+  color: #FFFFFF;
+}
+
+.btn-counter.done:hover {
+  background-color: #059669;
+}
+
 /* Kartu Progress Dzikir Harian */
 .progress-card {
   display: flex;
@@ -245,25 +401,16 @@ main.container {
   border: 1px solid var(--border-color);
   border-radius: 16px;
   padding: 16px 18px;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
   box-shadow: var(--shadow-sm);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-  cursor: pointer;
 }
 
-.progress-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
-  border-color: var(--secondary-mint);
-}
-
-/* Ikon di sisi kiri */
 .progress-icon {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   border-radius: 12px;
   background-color: var(--secondary-mint);
   color: var(--primary-emerald);
@@ -271,7 +418,6 @@ main.container {
   flex-shrink: 0;
 }
 
-/* Konten teks & progress bar */
 .progress-content {
   flex: 1;
   min-width: 0;
@@ -286,13 +432,12 @@ main.container {
 }
 
 .progress-subtitle {
-  font-size: 0.875rem;
+  font-size: 0.85rem;
   color: var(--text-muted);
   margin-bottom: 10px;
   line-height: 1.4;
 }
 
-/* Baris track progress + persentase */
 .progress-bar-wrapper {
   display: flex;
   align-items: center;
@@ -316,7 +461,7 @@ main.container {
 }
 
 .progress-percent {
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   font-weight: 700;
   color: var(--primary-emerald);
   min-width: 46px;
@@ -324,41 +469,67 @@ main.container {
   font-variant-numeric: tabular-nums;
 }
 
-/* Panah kanan */
-.progress-arrow {
-  font-size: 1.5rem;
-  font-weight: 500;
-  color: var(--text-muted);
-  line-height: 1;
-  flex-shrink: 0;
-  transition: transform 0.2s ease, color 0.2s ease;
+/* TOMBOL KEMBALI KE ATAS (BACK TO TOP) */
+.btn-back-top {
+  position: fixed;
+  right: 20px;
+  bottom: 24px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background-color: var(--primary-emerald);
+  color: #FFFFFF;
+  font-size: 1rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 16px rgba(24, 62, 41, 0.28);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: all 0.25s ease;
+  z-index: 1500;
 }
 
-.progress-card:hover .progress-arrow {
-  transform: translateX(3px);
-  color: var(--primary-emerald);
+.btn-back-top.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
 }
 
-/* Penyesuaian layar kecil / HP */
-@media (max-width: 480px) {
-  .progress-card {
-    padding: 14px;
-    gap: 12px;
-  }
+.btn-back-top:hover {
+  transform: translateY(-2px);
+}
 
-  .progress-icon {
-    width: 38px;
-    height: 38px;
-    font-size: 1.1rem;
-  }
+/* NOTIFIKASI TOAST */
+.toast-notif {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translate(-50%, 16px);
+  background-color: var(--primary-emerald);
+  color: #FFFFFF;
+  padding: 11px 18px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  z-index: 3000;
+  max-width: calc(100% - 32px);
+}
 
-  .progress-title {
-    font-size: 0.95rem;
-  }
-
-  .progress-subtitle {
-    font-size: 0.8125rem;
-  }
+.toast-notif.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
 }
 
 /* ================= FOOTER ================= */
@@ -394,4 +565,72 @@ main.container {
 .footer-copy {
   font-size: 0.78rem;
   color: #888888;
+}
+
+/* Penyesuaian layar kecil / HP */
+@media (max-width: 480px) {
+  .header {
+    padding: 20px 16px;
+  }
+
+  .header h1 {
+    font-size: 1.25rem;
+  }
+
+  .top-action-bar {
+    gap: 8px;
+  }
+
+  .progress-card {
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .progress-icon {
+    width: 38px;
+    height: 38px;
+    font-size: 1.1rem;
+  }
+
+  .progress-title {
+    font-size: 0.95rem;
+  }
+
+  .progress-subtitle {
+    font-size: 0.8125rem;
+  }
+
+  .btn-filter {
+    padding: 8px 14px;
+    font-size: 0.82rem;
+  }
+
+  .card-doa {
+    padding: 16px;
+  }
+
+  body.arab-kecil .text-arabic {
+    font-size: 1.25rem;
+  }
+
+  body.arab-sedang .text-arabic {
+    font-size: 1.5rem;
+  }
+
+  body.arab-besar .text-arabic {
+    font-size: 1.85rem;
+  }
+
+  .btn-copy-dzikir,
+  .btn-counter {
+    padding: 8px 14px;
+    font-size: 0.82rem;
+  }
+
+  .btn-back-top {
+    right: 14px;
+    bottom: 18px;
+    width: 40px;
+    height: 40px;
+  }
 }

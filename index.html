@@ -22,17 +22,23 @@
     <section class="card-sholat">
       <div class="sholat-top">
         <div class="sholat-location">
-          <span>Wilayah:</span>
-          <select id="provinsiSelect" aria-label="Pilih Provinsi">
-            <option value="">Memuat provinsi...</option>
-          </select>
-          <select id="kabkotaSelect" aria-label="Pilih Kab/Kota">
-            <option value="">Pilih kab/kota...</option>
-          </select>
+          <span class="location-label"><i class="fa-solid fa-location-dot"></i> Wilayah:</span>
+          <div class="select-wrap">
+            <select id="provinsiSelect" aria-label="Pilih Provinsi">
+              <option value="">Memuat provinsi...</option>
+            </select>
+            <i class="fa-solid fa-chevron-down select-arrow"></i>
+          </div>
+          <div class="select-wrap">
+            <select id="kabkotaSelect" aria-label="Pilih Kab/Kota">
+              <option value="">Pilih kab/kota...</option>
+            </select>
+            <i class="fa-solid fa-chevron-down select-arrow"></i>
+          </div>
         </div>
       </div>
 
-      <div class="sholat-main">
+      <div class="sholat-main" id="sholatMain">
         <div class="sholat-left">
           <div class="sholat-headline">
             <h2 id="nextPrayerName">Dzuhur</h2>
@@ -51,7 +57,9 @@
       </div>
 
       <div class="sholat-footer">
-        <a href="jadwal.html" class="btn-sholat-action">Jadwal Lengkap</a>
+        <a href="jadwal.html" class="btn-sholat-action">
+          Jadwal Lengkap <i class="fa-solid fa-arrow-right"></i>
+        </a>
       </div>
     </section>
 
@@ -115,14 +123,55 @@
       <div class="simple-list" id="simpleList">
         <!-- Rendered dynamically by script.js -->
       </div>
-
-      <!-- tombol selengkapnya menuju halaman daftar doa -->
-      <div class="list-doa-more">
-        <a href="daftar_doa.html" class="btn-more-doa">Selengkapnya &rarr;</a>
-      </div>
     </section>
 
   </main>
+
+  <!-- Popup Modal Baca Doa -->
+  <div class="modal-overlay" id="doaModal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalDoaTitle">
+      <div class="modal-header">
+        <div class="modal-header-text">
+          <span class="modal-source" id="modalDoaSource"></span>
+          <h3 class="modal-title" id="modalDoaTitle">Judul Doa</h3>
+        </div>
+        <button type="button" class="modal-close" id="btnCloseModal" aria-label="Tutup">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="modal-toolbar">
+        <span class="toolbar-label"><i class="fa-solid fa-text-height"></i> Ukuran Arab:</span>
+        <div class="font-size-group">
+          <button type="button" class="btn-font-size" data-size="kecil" onclick="ubahUkuranArab('kecil')">A-</button>
+          <button type="button" class="btn-font-size" data-size="sedang" onclick="ubahUkuranArab('sedang')">A</button>
+          <button type="button" class="btn-font-size" data-size="besar" onclick="ubahUkuranArab('besar')">A+</button>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-arabic-box">
+          <p class="modal-arabic" id="modalDoaArabic"></p>
+        </div>
+        <p class="modal-latin" id="modalDoaLatin"></p>
+        <div class="modal-meaning">
+          <span class="label">Arti:</span> <span id="modalDoaMeaning"></span>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-modal-action btn-modal-copy" id="btnModalCopy">
+          <i class="fa-regular fa-copy"></i> Salin Doa
+        </button>
+        <button type="button" class="btn-modal-action btn-modal-fav" id="btnModalFav">
+          <i class="fa-regular fa-star"></i> Simpan Favorit
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wadah Notifikasi Toast -->
+  <div class="toast-notif" id="toastNotif" role="status" aria-live="polite"></div>
 
   <!-- footer -->
   <footer class="footer">
